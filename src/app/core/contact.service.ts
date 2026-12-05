@@ -15,21 +15,18 @@ export class ContactService {
   /**
    * Every message goes to two places: the Firestore `messages` collection
    * (the durable record Ahmed reads in the console) and his inbox through
-   * Web3Forms. The visitor sees a success as soon as one of the two accepted
-   * the message, and the typed text is kept on screen if both failed.
+   * Web3Forms. Firestore decides what the visitor sees: if that write fails the
+   * typed text stays on screen and the form offers a retry.
    */
   async send(payload: ContactMessage): Promise<void> {
-    const [stored, mailed] = await Promise.allSettled([this.store(payload), this.email(payload)]);
-    const storedOk = stored.status === 'fulfilled';
-    const mailedOk = mailed.status === 'fulfilled' && mailed.value === true;
-
-    if (!storedOk && !mailedOk) {
-      throw new Error('contact: neither the Firestore copy nor the email copy was accepted');
+    const mailed = this.email(payload);
+    try {
+      await this.store(payload);
+    } catch (error) {
+      console.warn('[contact] Firestore copy failed', error);
+      throw error;
     }
-    if (!storedOk) console.warn('[contact] Firestore copy failed', stored.reason);
-    if (WEB3FORMS_ACCESS_KEY && !mailedOk) {
-      console.warn('[contact] email copy failed', mailed.status === 'rejected' ? mailed.reason : 'rejected');
-    }
+    await mailed;
   }
 
   private async store(payload: ContactMessage): Promise<void> {
@@ -43,21 +40,51 @@ export class ContactService {
     });
   }
 
-  private async email(payload: ContactMessage): Promise<boolean> {
-    if (!WEB3FORMS_ACCESS_KEY) return false;
-    const response = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `Portfolio message from ${payload.name}`,
-        from_name: 'ahmed-portfolio-oty.pages.dev',
-        name: payload.name,
-        email: payload.email,
-        message: payload.message,
-        lang: payload.lang,
-      }),
-    });
-    return response.ok;
+  /**
+   * Web3Forms has no CORS headers on its API, so a fetch() is blocked by the
+   * browser. A plain form POST into a hidden frame is not subject to CORS and
+   * delivers the same submission. It is fire-and-forget: the page cannot read
+   * the result of a cross-origin form post, and the Firestore copy is what the
+   * visitor's success message depends on.
+   */
+  private email(payload: ContactMessage): Promise<void> {
+    if (!WEB3FORMS_ACCESS_KEY || typeof document === 'undefined') return Promise.resolve();
+
+    const frame = document.createElement('iframe');
+    frame.name = 'w3f-' + Math.random().toString(36).slice(2);
+    frame.setAttribute('aria-hidden', 'true');
+    frame.tabIndex = -1;
+    frame.style.cssText = 'position:absolute;width:0;height:0;border:0;opacity:0;';
+
+    const form = document.createElement('form');
+    form.action = 'https://api.web3forms.com/submit';
+    form.method = 'POST';
+    form.target = frame.name;
+    form.style.display = 'none';
+
+    const fields: Record<string, string> = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: `Portfolio message from ${payload.name}`,
+      from_name: 'ahmed-portfolio-oty.pages.dev',
+      name: payload.name,
+      email: payload.email,
+      message: payload.message,
+      lang: payload.lang,
+    };
+    for (const [name, value] of Object.entries(fields)) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    }
+
+    document.body.append(frame, form);
+    form.submit();
+    setTimeout(() => {
+      form.remove();
+      frame.remove();
+    }, 8000);
+    return Promise.resolve();
   }
 }
