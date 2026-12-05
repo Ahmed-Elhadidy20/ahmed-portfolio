@@ -89,6 +89,7 @@
 
 .skills h3,
 .tools h3,
+.proof h3,
 .timeline h3,
 .langs h3 {
   font-family: var(--font-mono);
@@ -197,4 +198,43 @@
     gap: 16px;
     align-items: start;
   }
+}
+
+.proof {
+  margin-top: 26px;
+}
+
+.proof ul {
+  display: grid;
+  gap: 10px;
+}
+
+.proof a,
+.proof__static {
+  display: block;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.proof a:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  transform: translateY(-2px);
+}
+
+.proof strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.proof span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
 }

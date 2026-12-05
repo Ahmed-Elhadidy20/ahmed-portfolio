@@ -12,6 +12,10 @@ interface ProjectDoc {
   titleEn?: string;
   summaryAr?: string;
   summaryEn?: string;
+  problemAr?: string;
+  problemEn?: string;
+  resultAr?: string;
+  resultEn?: string;
   builtAr?: string[];
   builtEn?: string[];
   stack?: string[];
@@ -53,6 +57,10 @@ export class ProjectsService {
           titleEn,
           summaryAr: data.summaryAr ?? data.summaryEn ?? '',
           summaryEn: data.summaryEn ?? data.summaryAr ?? '',
+          problemAr: data.problemAr ?? data.summaryAr ?? '',
+          problemEn: data.problemEn ?? data.summaryEn ?? '',
+          resultAr: data.resultAr ?? '',
+          resultEn: data.resultEn ?? '',
           builtAr: data.builtAr ?? data.builtEn ?? [],
           builtEn: data.builtEn ?? data.builtAr ?? [],
           stack: data.stack ?? data.tags ?? [],

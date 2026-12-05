@@ -37,7 +37,7 @@
               {{ i18n.pick(project.kickerAr, project.kickerEn) }}
             </p>
             <h3 class="case__title">{{ i18n.pick(project.titleAr, project.titleEn) }}</h3>
-            <p class="case__summary">{{ i18n.pick(project.summaryAr, project.summaryEn) }}</p>
+            <p class="case__problem"><b>{{ i18n.t('work.problem') }}</b> {{ i18n.pick(project.problemAr, project.problemEn) }}</p>
 
             <div class="case__built">
               <h4>{{ i18n.t('work.built') }}</h4>
@@ -61,6 +61,7 @@
                 </svg>
               </a>
             </div>
+            <p class="case__result"><b>{{ i18n.t('work.result') }}</b> {{ i18n.pick(project.resultAr, project.resultEn) }}</p>
           </div>
         </article>
       }
