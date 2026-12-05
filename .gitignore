@@ -49,3 +49,5 @@ scripts/service-account.json
 shots*.mjs
 a11y.mjs
 form-test.mjs
+dbg.mjs
+mshots.mjs
