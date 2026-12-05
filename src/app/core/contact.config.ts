@@ -8,4 +8,4 @@
  *
  * Leave it empty and the form still works, storing to Firestore only.
  */
-export const WEB3FORMS_ACCESS_KEY = '';
+export const WEB3FORMS_ACCESS_KEY = '046a4915-f750-4eac-aeee-8001b2a98980';
