@@ -4,7 +4,7 @@ Ahmed Elhadidy's portfolio: an Angular 22 single-page site with an English defau
 an Arabic RTL toggle, dark/light themes, and a Firebase (Spark, free) backend for the
 project list and the contact form.
 
-Live: <!-- LIVE_URL -->
+Live: https://ahmed-portfolio-oty.pages.dev
 
 ## Stack
 
