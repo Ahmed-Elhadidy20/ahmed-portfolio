@@ -65,4 +65,4 @@ built-in seed data and the contact form shows a clear error while keeping what w
 - Node version: pinned in `.nvmrc` (Node 22). Cloudflare reads it; `NODE_VERSION=22` as a project env var does the same.
 - Routing: `public/_redirects` ships in the build, so the single-page app resolves deep links.
 - Firebase: `src/app/core/firebase.config.ts` holds the public web config; the project is on the Spark plan with Firestore rules that allow public reads on `projects` and create-only writes on `messages`.
-- Contact email: every message is stored in Firestore and also posted to Web3Forms (`src/app/core/contact.config.ts`) so it lands in the inbox. The free plan allows 250 submissions a month and needs no server; leave the key empty and the form stores to Firestore only.
+- Contact email: every message is stored in Firestore and also sent to Ahmed's inbox by the Pages Function in `functions/api/contact.ts`, which calls Brevo. The Brevo API key is a Pages secret (`BREVO_API_KEY`), never in the page. Optional overrides: `CONTACT_TO`, `CONTACT_FROM`.
