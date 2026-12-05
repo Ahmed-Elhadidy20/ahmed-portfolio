@@ -57,3 +57,11 @@ npm run build
 
 If Firebase is not configured the site still runs: the project list falls back to the
 built-in seed data and the contact form shows a clear error while keeping what was typed.
+
+## Deploy (Cloudflare Pages, Git integration)
+
+- Build command: `npm run build`
+- Build output directory: `dist/portfolio/browser`
+- Node version: pinned in `.nvmrc` (Node 22). Cloudflare reads it; `NODE_VERSION=22` as a project env var does the same.
+- Routing: `public/_redirects` ships in the build, so the single-page app resolves deep links.
+- Firebase: `src/app/core/firebase.config.ts` holds the public web config; the project is on the Spark plan with Firestore rules that allow public reads on `projects` and create-only writes on `messages`.
