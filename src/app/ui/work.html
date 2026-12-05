@@ -1,0 +1,63 @@
+<section class="section" id="work">
+  <div class="container">
+    <header class="section-head" appReveal>
+      <span class="eyebrow"><b>{{ i18n.t('work.index') }}</b>{{ i18n.t('work.label') }}</span>
+      <h2 class="section-title">{{ i18n.t('work.title') }}</h2>
+      <p class="section-lead">{{ i18n.t('work.lead') }}</p>
+    </header>
+
+    <div class="cases">
+      @for (project of projects(); track project.id; let i = $index) {
+        <article class="case" appReveal>
+          <a
+            class="case__media"
+            [href]="project.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="i18n.pick(project.titleAr, project.titleEn) + ' — ' + i18n.t('work.visit')"
+          >
+            <img
+              [src]="project.image"
+              [alt]="i18n.pick(project.imageAltAr, project.imageAltEn)"
+              loading="lazy"
+              width="1440"
+              height="900"
+            />
+          </a>
+
+          <div class="case__body">
+            <p class="case__kicker">
+              <span class="case__n">{{ (i + 1).toString().padStart(2, '0') }}</span>
+              {{ i18n.pick(project.kickerAr, project.kickerEn) }}
+            </p>
+            <h3 class="case__title">{{ i18n.pick(project.titleAr, project.titleEn) }}</h3>
+            <p class="case__summary">{{ i18n.pick(project.summaryAr, project.summaryEn) }}</p>
+
+            <div class="case__built">
+              <h4>{{ i18n.t('work.built') }}</h4>
+              <ul>
+                @for (item of i18n.isAr() ? project.builtAr : project.builtEn; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            </div>
+
+            <div class="case__foot">
+              <ul class="tags">
+                @for (tag of project.stack; track tag) {
+                  <li class="tag">{{ tag }}</li>
+                }
+              </ul>
+              <a class="case__link" [href]="project.url" target="_blank" rel="noopener noreferrer">
+                {{ i18n.t('work.visit') }}
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

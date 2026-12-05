@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Portfolio security rules (Spark / free tier).
+// - projects: anyone can read the published project list; nobody writes from the web.
+// - messages: anyone can create a contact message; nobody can read them from the web.
+//   You read enquiries in the Firebase console -> Firestore -> messages.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /messages/{messageId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'message'])
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() <= 120
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() <= 200
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() <= 4000;
+      allow read, update, delete: if false;
+    }
+  }
+}

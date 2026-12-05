@@ -1,0 +1,84 @@
+<section class="section" id="about">
+  <div class="container about">
+    <div class="about__media" appReveal>
+      <div class="frame">
+        @if (!imgFailed()) {
+          <img
+            [src]="profile.photo"
+            [alt]="i18n.t('hero.photoAlt')"
+            loading="lazy"
+            width="800"
+            height="800"
+            (error)="imgFailed.set(true)"
+          />
+        } @else {
+          <div class="frame__fallback" aria-hidden="true"><span>EH</span></div>
+        }
+      </div>
+      <p class="caption">
+        <span class="caption__dot" aria-hidden="true"></span>
+        {{ i18n.pick(profile.locationAr, profile.locationEn) }}
+      </p>
+    </div>
+
+    <div class="about__copy" appReveal>
+      <span class="eyebrow"><b>{{ i18n.t('about.index') }}</b>{{ i18n.t('about.label') }}</span>
+      <h2 class="section-title">{{ i18n.t('about.title') }}</h2>
+      <p>{{ i18n.t('about.p1') }}</p>
+      <p>{{ i18n.t('about.p2') }}</p>
+
+      <div class="skills">
+        <h3>{{ i18n.t('about.skills') }}</h3>
+        <ul>
+          @for (key of skillKeys; track key) {
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12.5 9 17.5 20 6.5" />
+              </svg>
+              <span>{{ i18n.t(key) }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="tools">
+        <h3>{{ i18n.t('about.tools') }}</h3>
+        <ul class="chips">
+          @for (tool of tools; track tool) {
+            <li class="tag">{{ tool }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="timeline">
+        <h3>{{ i18n.t('about.exp') }}</h3>
+        <ul>
+          @for (item of experience; track item.titleEn) {
+            <li>
+              <span class="timeline__period">{{ i18n.pick(item.periodAr, item.periodEn) }}</span>
+              <span class="timeline__body">
+                <strong>{{ i18n.pick(item.titleAr, item.titleEn) }}</strong>
+                <small>{{ i18n.pick(item.placeAr, item.placeEn) }}</small>
+                @if (note(item); as text) {
+                  <span class="timeline__note">{{ text }}</span>
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="langs">
+        <h3>{{ i18n.t('about.langs') }}</h3>
+        <p>{{ i18n.t('about.langsValue') }}</p>
+      </div>
+
+      <a class="btn btn--ghost about__cta" href="#contact">
+        {{ i18n.t('about.cta') }}
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

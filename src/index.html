@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <title>Ahmed Elhadidy — Front-end Developer (Angular)</title>
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Ahmed Elhadidy is a front-end developer in Egypt building fast, clear web apps with Angular and Firebase. Landing pages, full sites, and AI ad videos." />
+  <meta name="author" content="Ahmed Elhadidy" />
+  <meta name="theme-color" content="#08090b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ahmed Elhadidy — Front-end Developer" />
+  <meta property="og:description" content="Angular + Firebase web apps, built end to end." />
+  <meta property="og:image" content="/img/ahmed.jpg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="img/ahmed.jpg" />
+  <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400-fek83.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/ibm-plex-sans-400-pvo9m.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('eh-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('eh-lang');
+        if (l === 'ar' || l === 'en') {
+          document.documentElement.setAttribute('lang', l);
+          document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<section class="hero" id="top">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="badge"><span class="dot" aria-hidden="true"></span>{{ i18n.t('hero.badge') }}</p>
+
+      <h1 class="name">{{ i18n.pick(profile.nameAr, profile.nameEn) }}</h1>
+      <p class="role">{{ i18n.t('hero.role') }}</p>
+      <p class="lead">{{ i18n.t('hero.lead') }}</p>
+
+      <div class="cta">
+        <a class="btn btn--primary" [href]="waHref()" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.53 3.75 1.45 5.3L2 22l4.98-1.6a9.8 9.8 0 0 0 5.06 1.4h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.76 13.9c-.24.68-1.4 1.3-1.93 1.35-.53.06-1.03.24-3.44-.72-2.9-1.15-4.7-4.15-4.85-4.35-.14-.2-1.14-1.53-1.14-2.92 0-1.38.72-2.06.98-2.35.25-.28.55-.35.73-.35.18 0 .37 0 .53.01.17.01.4-.06.62.48.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.19-.14.3-.28.47-.14.16-.3.36-.42.48-.14.14-.29.3-.12.58.16.28.73 1.2 1.56 1.94 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.64-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.7-.17 1.38Z" />
+          </svg>
+          {{ i18n.t('hero.cta1') }}
+        </a>
+        <a class="btn btn--ghost" href="#work">
+          {{ i18n.t('hero.cta2') }}
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+
+      <ul class="meta">
+        <li>{{ i18n.t('hero.meta1') }}</li>
+        <li>{{ i18n.t('hero.meta2') }}</li>
+        <li>{{ i18n.t('hero.meta3') }}</li>
+      </ul>
+    </div>
+
+    <div class="visual">
+      <span class="dots" aria-hidden="true"></span>
+      <div class="photo">
+        @if (!imgFailed()) {
+          <img
+            [src]="profile.photo"
+            [alt]="i18n.t('hero.photoAlt')"
+            width="800"
+            height="800"
+            fetchpriority="high"
+            (error)="imgFailed.set(true)"
+          />
+        } @else {
+          <div class="photo__fallback" aria-hidden="true"><span>EH</span></div>
+        }
+        <span class="chip">{{ i18n.t('hero.chip') }}</span>
+      </div>
+      <span class="ring" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="container stack__label">{{ i18n.t('stack.label') }}</div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        @for (item of stack; track $index) {
+          <span class="marquee__item">{{ item }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</section>

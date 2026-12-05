@@ -1,0 +1,24 @@
+<footer class="foot">
+  <div class="container foot__inner">
+    <div class="foot__brand">
+      <span class="mark" aria-hidden="true">EH</span>
+      <div>
+        <strong>{{ i18n.pick(profile.nameAr, profile.nameEn) }}</strong>
+        <small>{{ i18n.t('footer.tagline') }}</small>
+      </div>
+    </div>
+
+    <nav class="foot__links" [attr.aria-label]="i18n.t('nav.footer')">
+      <a href="#services">{{ i18n.t('nav.services') }}</a>
+      <a href="#work">{{ i18n.t('nav.work') }}</a>
+      <a href="#about">{{ i18n.t('nav.about') }}</a>
+      <a href="#contact">{{ i18n.t('nav.contact') }}</a>
+    </nav>
+
+    <div class="foot__meta">
+      <span>© {{ year }} {{ i18n.pick(profile.nameAr, profile.nameEn) }} — {{ i18n.t('footer.rights') }}</span>
+      <span class="foot__built">{{ i18n.t('footer.built') }}</span>
+      <a class="top" href="#top">{{ i18n.t('footer.top') }} ↑</a>
+    </div>
+  </div>
+</footer>

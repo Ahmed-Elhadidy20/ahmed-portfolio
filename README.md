@@ -1,0 +1,59 @@
+# ahmed-portfolio
+
+Ahmed Elhadidy's portfolio: an Angular 22 single-page site with an English default,
+an Arabic RTL toggle, dark/light themes, and a Firebase (Spark, free) backend for the
+project list and the contact form.
+
+Live: <!-- LIVE_URL -->
+
+## Stack
+
+- Angular 22, standalone components, signals, zoneless change detection, strict TypeScript
+- SCSS design tokens, self-hosted IBM Plex fonts, no UI framework
+- Firebase Firestore (lite SDK, loaded lazily) for `projects` and `messages`
+- Cloudflare Pages for hosting (static, free)
+
+## Run it locally
+
+```bash
+npm install
+npm start          # http://localhost:4200
+npm run build      # production build into dist/portfolio/browser
+```
+
+## Firebase setup (once)
+
+1. Create a project at https://console.firebase.google.com (Spark plan, no card).
+2. Build -> Firestore Database -> Create database (production mode, region eur3 or nam5).
+3. Project settings -> Your apps -> Web app -> copy the config into
+   `src/app/core/firebase.config.ts` and set `FIREBASE_ENABLED = true`.
+4. Paste `firebase/firestore.rules` into Firestore -> Rules -> Publish.
+5. Project settings -> Service accounts -> Generate new private key, save it as
+   `scripts/service-account.json`, then:
+
+```bash
+npm install --no-save firebase-admin
+npm run seed       # writes the four projects into Firestore
+```
+
+Contact messages are created by the site and read in the console: Firestore -> `messages`.
+
+## Deploy
+
+```bash
+npm run build
+# upload dist/portfolio/browser to a Cloudflare Pages project
+```
+
+## Where things live
+
+| Path | What it is |
+| --- | --- |
+| `src/app/core/i18n.ts` | Every string, Arabic and English |
+| `src/app/core/site-data.ts` | Profile, services and prices, experience, seed projects |
+| `src/app/core/firebase.config.ts` | Firebase web config + `FIREBASE_ENABLED` flag |
+| `src/app/ui/*` | One folder-free component per section (hero, services, work, about, contact) |
+| `firebase/firestore.rules` | Security rules: public read of projects, public create of messages |
+
+If Firebase is not configured the site still runs: the project list falls back to the
+built-in seed data and the contact form shows a clear error while keeping what was typed.
