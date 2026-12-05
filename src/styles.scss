@@ -65,6 +65,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  /* clip avoids turning the body into a scroll container, which breaks sticky
+     and fixed positioning on some mobile browsers. */
+  overflow-x: clip;
   transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
 }
 
@@ -270,12 +273,19 @@ html[lang='ar'] .section-title {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-  will-change: opacity, transform;
 }
 
 .reveal.is-in {
   opacity: 1;
   transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .sr-only {
@@ -319,5 +329,20 @@ html[lang='ar'] .section-title {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* The fixed mobile bar sits over the page; keep the footer clear of it. */
+@media (max-width: 899px) {
+  body {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-bar {
+    backdrop-filter: none;
+    background: var(--bg);
+  }
+  .bar.is-stuck {
+    backdrop-filter: none;
+    background: var(--bg);
   }
 }
