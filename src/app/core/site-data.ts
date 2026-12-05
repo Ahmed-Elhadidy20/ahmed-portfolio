@@ -52,6 +52,7 @@ export const PROFILE = {
   phoneIntl: '201000412617',
   whatsapp: 'https://wa.me/201000412617',
   email: 'elhaddidiahmed@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/ahmed-elhdidy-81307035a',
   locationAr: 'المنصورة — مصر',
   locationEn: 'Mansoura, Egypt',
   photo: 'img/ahmed.jpg',
