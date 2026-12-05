@@ -164,23 +164,69 @@
   border-radius: 2px;
 }
 
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgb(0 0 0 / 62%);
+  animation: fade-in 0.2s var(--ease);
+}
+
+html[data-theme='light'] .sheet-backdrop {
+  background: rgb(18 20 26 / 38%);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The drawer is a fixed overlay outside the sticky bar: a backdrop-filter on
+   the bar would otherwise become the containing block and drop the drawer
+   back into the page flow, which is what made it look transparent. */
 .sheet {
   position: fixed;
-  inset: var(--header-h) 0 0;
-  z-index: 40;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 100;
+  width: min(82vw, 380px);
   display: grid;
   align-content: start;
-  gap: 26px;
-  padding: 30px clamp(20px, 6vw, 40px);
+  gap: 24px;
+  padding: calc(var(--header-h) + 14px) clamp(20px, 6vw, 34px) calc(28px + env(safe-area-inset-bottom, 0px));
   background: var(--bg);
-  animation: sheet-in 0.28s var(--ease);
+  border-inline-start: 1px solid var(--line);
+  box-shadow: -24px 0 60px rgb(0 0 0 / 45%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: sheet-in 0.24s var(--ease);
+}
+
+html[dir='rtl'] .sheet {
+  box-shadow: 24px 0 60px rgb(0 0 0 / 45%);
 }
 
 @keyframes sheet-in {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateX(14px);
   }
+}
+
+.sheet__close {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg-2);
+  color: var(--text);
+  cursor: pointer;
 }
 
 .sheet__nav {
@@ -266,5 +312,12 @@
   }
   .mobile-bar {
     display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .bar.is-stuck {
+    backdrop-filter: none;
+    background: var(--bg);
   }
 }

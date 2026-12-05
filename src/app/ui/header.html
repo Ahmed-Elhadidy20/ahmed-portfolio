@@ -57,23 +57,30 @@
     </div>
   </div>
 
-  @if (menuOpen()) {
-    <div class="sheet">
-      <nav class="sheet__nav" [attr.aria-label]="i18n.t('nav.sheet')">
-        @for (link of links(); track link.href) {
-          <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
-        }
-      </nav>
-      <a class="btn btn--primary sheet__cta" [href]="waHref()" target="_blank" rel="noopener" (click)="closeMenu()">
-        {{ i18n.t('hero.cta1') }}
-      </a>
-      <div class="sheet__meta">
-        <span>{{ profile.phoneLocal }}</span>
-        <span>{{ profile.email }}</span>
-      </div>
-    </div>
-  }
 </header>
+
+@if (menuOpen()) {
+  <div class="sheet-backdrop" (click)="closeMenu()" aria-hidden="true"></div>
+  <aside class="sheet" role="dialog" aria-modal="true" [attr.aria-label]="i18n.t('nav.sheet')">
+    <button type="button" class="sheet__close" (click)="closeMenu()" [attr.aria-label]="i18n.t('nav.close')">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+    <nav class="sheet__nav" [attr.aria-label]="i18n.t('nav.sheet')">
+      @for (link of links(); track link.href) {
+        <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+      }
+    </nav>
+    <a class="btn btn--primary sheet__cta" [href]="waHref()" target="_blank" rel="noopener" (click)="closeMenu()">
+      {{ i18n.t('hero.cta1') }}
+    </a>
+    <div class="sheet__meta">
+      <span>{{ profile.phoneLocal }}</span>
+      <span>{{ profile.email }}</span>
+    </div>
+  </aside>
+}
 
 <div class="mobile-bar">
   <a class="btn btn--primary" [href]="waHref()" target="_blank" rel="noopener">
