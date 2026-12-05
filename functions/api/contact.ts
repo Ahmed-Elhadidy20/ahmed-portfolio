@@ -1,14 +1,16 @@
 /**
- * Pages Function: emails a contact-form message through Brevo.
+ * Pages Function: emails a contact-form message through Resend.
  *
- * Runs on Cloudflare Pages (free plan). The Brevo API key lives in the project
- * as an encrypted secret (BREVO_API_KEY) and never reaches the browser.
- * Sender must be an address verified in Brevo; the visitor's address goes into
+ * Runs on Cloudflare Pages (free plan). The Resend API key lives in the project
+ * as an encrypted secret (RESEND_API_KEY) and never reaches the browser.
+ * Until a domain is verified in Resend, the sender is their test address
+ * (onboarding@resend.dev), which may only deliver to the account owner's own
+ * inbox - exactly the destination here. The visitor's address goes into
  * Reply-To so Ahmed can answer straight from his inbox.
  */
 
 interface Env {
-  BREVO_API_KEY?: string;
+  RESEND_API_KEY?: string;
   CONTACT_TO?: string;
   CONTACT_FROM?: string;
 }
@@ -24,7 +26,7 @@ const clean = (value: unknown, max: number): string =>
 
 export async function onRequestPost(context: { request: Request; env: Env }): Promise<Response> {
   const { request, env } = context;
-  if (!env.BREVO_API_KEY) return json({ ok: false, error: 'email is not configured' }, 503);
+  if (!env.RESEND_API_KEY) return json({ ok: false, error: 'email is not configured' }, 503);
 
   let body: Record<string, unknown>;
   try {
@@ -43,28 +45,27 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
   }
 
   const to = env.CONTACT_TO || 'elhaddidiahmed@gmail.com';
-  const from = env.CONTACT_FROM || 'elhaddidiahmed@gmail.com';
+  const from = env.CONTACT_FROM || 'Portfolio contact form <onboarding@resend.dev>';
   const escape = (s: string) =>
     s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 
-  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+  const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
-      'api-key': env.BREVO_API_KEY,
+      authorization: `Bearer ${env.RESEND_API_KEY}`,
       'content-type': 'application/json',
-      accept: 'application/json',
     },
     body: JSON.stringify({
-      sender: { name: 'Portfolio contact form', email: from },
-      to: [{ email: to }],
-      replyTo: { email, name },
+      from,
+      to: [to],
+      reply_to: name ? `${name} <${email}>` : email,
       subject: `Portfolio message from ${name}`,
-      htmlContent: `<h2>New message from the portfolio</h2>
+      html: `<h2>New message from the portfolio</h2>
 <p><strong>Name:</strong> ${escape(name)}<br>
 <strong>Email:</strong> ${escape(email)}<br>
 <strong>Language:</strong> ${escape(lang)}</p>
 <p style="white-space:pre-wrap">${escape(message)}</p>`,
-      textContent: `New message from the portfolio\n\nName: ${name}\nEmail: ${email}\nLanguage: ${lang}\n\n${message}`,
+      text: `New message from the portfolio\n\nName: ${name}\nEmail: ${email}\nLanguage: ${lang}\n\n${message}`,
     }),
   });
 
