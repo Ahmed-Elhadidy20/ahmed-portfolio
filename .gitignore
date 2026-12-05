@@ -51,3 +51,6 @@ a11y.mjs
 form-test.mjs
 dbg.mjs
 mshots.mjs
+
+# local dev scripts
+/*.mjs

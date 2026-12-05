@@ -1,16 +1,15 @@
 /**
- * Firebase (Spark / free tier) web config.
- * Fill these values from Firebase console -> Project settings -> Your apps -> Web app.
- * While `enabled` is false the site runs on the local project list and the contact
- * form shows a clear error instead of pretending to send.
+ * Firebase web config for the ahmed-portfolio project (Spark plan, no billing).
+ * These values are public by design: they identify the project, they do not
+ * authorise anything. Access is controlled by firebase/firestore.rules.
  */
 export const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  apiKey: 'AIzaSyCqWQa_9LBT0MmEssUke7BMCdbC3ePB9bE',
+  authDomain: 'ahmed-portfolio-c1382.firebaseapp.com',
+  projectId: 'ahmed-portfolio-c1382',
+  storageBucket: 'ahmed-portfolio-c1382.firebasestorage.app',
+  messagingSenderId: '340446114770',
+  appId: '1:340446114770:web:ad8530c9b5c9dc673e8e0b',
 };
 
-export const FIREBASE_ENABLED = false;
+export const FIREBASE_ENABLED = true;

@@ -24,8 +24,14 @@
   transform: translateY(-3px);
 }
 
+.case__media picture {
+  display: block;
+}
+
 .case__media img {
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
@@ -146,7 +152,7 @@
 
 @media (min-width: 900px) {
   .case {
-    grid-template-columns: 1.12fr 0.88fr;
+    grid-template-columns: 1fr 1fr;
     gap: clamp(28px, 4vw, 56px);
   }
   .case:nth-child(even) .case__media {

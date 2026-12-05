@@ -14,6 +14,18 @@ export class WorkComponent implements OnInit {
   protected readonly store = inject(ProjectsService);
   protected readonly projects = this.store.projects;
 
+  protected readonly sizes = '(min-width: 900px) 600px, 92vw';
+
+  protected webpSrcset(image: string): string {
+    const base = image.replace(/\.jpe?g$/i, '');
+    return `${base}-800.webp 800w, ${base}.webp 1600w`;
+  }
+
+  protected jpgSrcset(image: string): string {
+    const base = image.replace(/\.jpe?g$/i, '');
+    return `${base}-800.jpg 800w, ${image} 1600w`;
+  }
+
   ngOnInit(): void {
     this.store.load();
   }
