@@ -123,7 +123,7 @@ export const EN: Record<DictKey, string> = {
   'work.label': 'Work',
   'work.title': 'Live projects you can open',
   'work.built': 'What I built',
-  'work.lead': 'Four products I designed and built, all running live right now. Each one lists what the product does, the stack, and what I built.',
+  'work.lead': 'Six products I designed and built, all running live right now. Each one lists what the product does, the stack, and what I built.',
   'work.visit': 'Visit live site',
   'work.live': 'live',
   'work.seedNote': 'Project list is served locally until Firebase is connected.',
