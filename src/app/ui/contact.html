@@ -36,6 +36,34 @@
           </a>
         </li>
         <li>
+          <a [href]="profile.tel">
+            <span class="channels__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" />
+              </svg>
+            </span>
+            <span class="channels__body">
+              <small>{{ i18n.t('contact.callCta') }}</small>
+              <strong dir="ltr">{{ profile.phoneLocal }}</strong>
+            </span>
+            <span class="channels__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a [href]="profile.cv" download>
+            <span class="channels__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12M7 11l5 5 5-5M4 20h16" />
+              </svg>
+            </span>
+            <span class="channels__body">
+              <small>{{ i18n.t('contact.cv') }}</small>
+              <strong>{{ i18n.t('hero.cta3') }}</strong>
+            </span>
+            <span class="channels__go" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
           <a [href]="profile.linkedin" target="_blank" rel="noopener">
             <span class="channels__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { I18nService } from '../core/i18n.service';
-import { EXPERIENCE, PROFILE, STACK, type ExperienceItem } from '../core/site-data';
+import { EXPERIENCE, PROFILE, type ExperienceItem } from '../core/site-data';
 import { RevealDirective } from '../core/reveal.directive';
 import type { DictKey } from '../core/i18n';
 
@@ -13,7 +13,6 @@ import type { DictKey } from '../core/i18n';
 export class AboutComponent {
   protected readonly i18n = inject(I18nService);
   protected readonly profile = PROFILE;
-  protected readonly tools = STACK;
   protected readonly experience = EXPERIENCE;
   protected readonly imgFailed = signal(false);
   protected readonly skillKeys: DictKey[] = [

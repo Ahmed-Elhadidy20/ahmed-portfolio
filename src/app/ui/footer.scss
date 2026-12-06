@@ -23,7 +23,7 @@
   border-radius: 50%;
   border: 1.5px solid var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.05em;
 }
 
@@ -38,7 +38,7 @@
 }
 
 .foot__brand small {
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
@@ -61,20 +61,20 @@
   gap: 6px 16px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
 .foot__built {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
 }
 
 .top {
   margin-inline-start: auto;
   color: var(--accent-text);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
 }
 
 @media (min-width: 820px) {

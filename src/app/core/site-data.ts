@@ -43,6 +43,12 @@ export interface Project {
   builtAr: string[];
   builtEn: string[];
   stack: string[];
+  /** Two figures a reader can check against the live app or the repo. */
+  metrics?: { value: string; labelAr: string; labelEn: string }[];
+  /** Screens from the running app, shown on the project page. */
+  shots?: { src: string; altAr: string; altEn: string }[];
+  /** A working read-only account, when the app opens on a sign-in screen. */
+  demo?: { email: string; password: string; noteAr?: string; noteEn?: string };
   url: string;
   repo?: string;
   video?: string;
@@ -70,12 +76,17 @@ export const PROFILE = {
   roleEn: 'Front-end developer',
   phoneLocal: '01000412617',
   phoneIntl: '201000412617',
+  tel: 'tel:+201000412617',
   whatsapp: 'https://wa.me/201000412617',
   email: 'elhaddidiahmed@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ahmed-elhdidy-81307035a',
   locationAr: 'المنصورة — مصر',
   locationEn: 'Mansoura, Egypt',
   photo: 'img/ahmed.jpg',
+  /** A one-page PDF built from his CV, so the button downloads a file instead of opening a site. */
+  cv: 'cv/ahmed-elhadidy-cv.pdf',
+  cvPage: 'https://resume-of-ahmed-al-hadidi.vercel.app/',
+  cvRepo: 'https://github.com/Ahmed-Elhadidy20/Resume-of-Ahmed-Al-Hadidi',
 };
 
 export function whatsappLink(text: string): string {
@@ -104,10 +115,10 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     periodAr: '2018 – 2022',
     periodEn: '2018 — 2022',
-    titleAr: 'ليسانس في التاريخ — كلية اللغة العربية',
-    titleEn: 'Licentiate in History, Faculty of Arabic Language',
-    placeAr: 'جامعة الأزهر، المنصورة',
-    placeEn: 'Al-Azhar University, Mansoura',
+    titleAr: 'الإجازة العالية (الليسانس) في التاريخ والحضارة',
+    titleEn: 'BA in History and Civilization',
+    placeAr: 'كلية اللغة العربية بالمنصورة — جامعة الأزهر',
+    placeEn: 'Faculty of Arabic Language in Mansoura, Al-Azhar University',
   },
 ];
 

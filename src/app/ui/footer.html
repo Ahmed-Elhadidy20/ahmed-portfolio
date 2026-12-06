@@ -18,7 +18,7 @@
     <div class="foot__meta">
       <span>© {{ year }} {{ i18n.pick(profile.nameAr, profile.nameEn) }} — {{ i18n.t('footer.rights') }}</span>
       <span class="foot__built">{{ i18n.t('footer.built') }}</span>
-      <a class="top" [routerLink]="homePath()">{{ i18n.t('footer.top') }} ↑</a>
+      <a class="top" [href]="homePath()" (click)="toTop($event)">{{ i18n.t('footer.top') }} ↑</a>
     </div>
   </div>
 </footer>

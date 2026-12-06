@@ -54,11 +54,24 @@ export class HeaderComponent {
     this.scrolled.set(window.scrollY > 12);
   }
 
-  /** Switches language by navigating to the other language URL, same page. */
-  protected switchLang(): void {
+  /**
+   * Switches language by navigating to the other language URL, same page.
+   * The router resets the scroll position to the top on every navigation, so the
+   * offset is put back once that reset has run: switching language should keep
+   * the reader where they were, not throw them back to the hero.
+   */
+  protected async switchLang(): Promise<void> {
     const next: Lang = this.i18n.lang() === 'ar' ? 'en' : 'ar';
     const rest = this.router.url.replace(/^\/(ar|en)(?=\/|$)/, '');
-    void this.router.navigateByUrl(`/${next}${rest === '/' ? '' : rest}`);
+    const y = typeof window === 'undefined' ? 0 : window.scrollY;
+    await this.router.navigateByUrl(`/${next}${rest === '/' ? '' : rest}`);
+    if (typeof window === 'undefined') return;
+    const restore = () => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+    // Two frames: the router's own scroll reset runs on the frame after NavigationEnd.
+    requestAnimationFrame(() => {
+      restore();
+      requestAnimationFrame(restore);
+    });
   }
 
   protected toggleMenu(): void {

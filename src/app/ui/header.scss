@@ -54,7 +54,7 @@
 
 .brand__mark b {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
   font-weight: 600;
 }
@@ -73,7 +73,7 @@
 
 .brand__text small {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   color: var(--muted);
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -142,7 +142,7 @@
   padding-inline: 13px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
 }
 
@@ -249,7 +249,7 @@ html[dir='rtl'] .sheet {
   display: grid;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--muted);
   direction: ltr;
   text-align: start;

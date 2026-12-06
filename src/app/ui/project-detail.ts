@@ -1,4 +1,6 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { I18nService } from '../core/i18n.service';
 import { ProjectsService } from '../core/projects.service';
@@ -44,6 +46,28 @@ import { RevealDirective } from '../core/reveal.directive';
             </div>
           </header>
 
+          @if (p.metrics?.length) {
+            <ul class="metrics" appReveal>
+              @for (m of p.metrics; track m.labelEn) {
+                <li class="metric">
+                  <b>{{ m.value }}</b>
+                  <span>{{ i18n.pick(m.labelAr, m.labelEn) }}</span>
+                </li>
+              }
+            </ul>
+          }
+
+          @if (p.demo) {
+            <div class="demo" appReveal>
+              <p class="demo__title">{{ i18n.t('work.demoTitle') }}</p>
+              <dl class="demo__rows">
+                <div><dt>{{ i18n.pick('البريد', 'Email') }}</dt><dd dir="ltr">{{ p.demo.email }}</dd></div>
+                <div><dt>{{ i18n.pick('كلمة المرور', 'Password') }}</dt><dd dir="ltr">{{ p.demo.password }}</dd></div>
+              </dl>
+              <p class="demo__note">{{ i18n.pick(p.demo.noteAr ?? '', p.demo.noteEn ?? '') || i18n.t('work.demoNote') }}</p>
+            </div>
+          }
+
           <figure class="detail__media" appReveal>
             <picture>
               <source type="image/avif" [srcset]="avifSrcset(p.image)" sizes="(min-width: 900px) 1000px, 92vw" />
@@ -59,6 +83,26 @@ import { RevealDirective } from '../core/reveal.directive';
               />
             </picture>
           </figure>
+
+          @if (p.shots?.length) {
+            <section class="shots" appReveal>
+              <h2 class="shots__title">{{ i18n.t('work.shots') }}</h2>
+              <div class="shots__grid">
+                @for (shot of p.shots; track shot.src) {
+                  <figure class="shot">
+                    <img
+                      [src]="shot.src"
+                      [alt]="i18n.pick(shot.altAr, shot.altEn)"
+                      loading="lazy"
+                      decoding="async"
+                      width="1440"
+                      height="900"
+                    />
+                  </figure>
+                }
+              </div>
+            </section>
+          }
 
           <div class="detail__grid">
             <article class="block" appReveal>
@@ -144,6 +188,103 @@ import { RevealDirective } from '../core/reveal.directive';
         width: 100%;
         height: auto;
       }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+        margin-block: 1.75rem 0;
+      }
+      .metric {
+        padding: 1rem 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md, 16px);
+        background: var(--surface);
+      }
+      .metric b {
+        display: block;
+        font-size: 1.6rem;
+        line-height: 1.1;
+        color: var(--accent-text);
+      }
+      .metric span {
+        display: block;
+        margin-block-start: 0.35rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .demo {
+        margin-block-start: 1.5rem;
+        padding: 1rem 1.15rem;
+        border: 1px dashed var(--line-strong);
+        border-radius: var(--radius-md, 16px);
+        background: var(--surface-2);
+      }
+      .demo__title {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-text);
+      }
+      .demo__rows {
+        display: grid;
+        gap: 0.4rem;
+        margin: 0.7rem 0 0;
+      }
+      .demo__rows div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: baseline;
+      }
+      .demo__rows dt {
+        min-width: 5.5rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .demo__rows dd {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.9375rem;
+      }
+      .demo__note {
+        margin-block-start: 0.7rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .shots {
+        margin-block: clamp(2rem, 5vw, 3rem) 0;
+      }
+      .shots__title {
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-block-end: 1rem;
+      }
+      .shots__grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 760px) {
+        .shots__grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .shot {
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md, 16px);
+        background: var(--surface-2);
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
       .detail__grid {
         display: grid;
         gap: clamp(1.5rem, 3vw, 2.5rem);
@@ -192,6 +333,9 @@ export class ProjectDetailComponent implements OnInit {
   protected readonly i18n = inject(I18nService);
   private readonly store = inject(ProjectsService);
   private readonly route = inject(ActivatedRoute);
+  private readonly titleService = inject(Title);
+  private readonly meta = inject(Meta);
+  private readonly doc = inject(DOCUMENT);
   /** Back to the home page in the language the visitor is reading. */
   protected readonly homePath = computed(() => this.i18n.basePath());
 
@@ -199,6 +343,34 @@ export class ProjectDetailComponent implements OnInit {
   protected readonly project = computed(() =>
     this.store.projects().find((item) => item.id === this.id()),
   );
+
+  constructor() {
+    // Each case study gets its own title, description and preview picture, so a
+    // shared link says which project it is instead of "Project — Ahmed Elhadidy".
+    effect(() => {
+      const p = this.project();
+      const lang = this.i18n.lang();
+      if (!p) return;
+      const title = this.i18n.pick(p.titleAr, p.titleEn);
+      const description = this.i18n.pick(p.summaryAr, p.summaryEn);
+      const name = this.i18n.pick('أحمد الحديدي', 'Ahmed Elhadidy');
+      const fullTitle = `${title} — ${name}`;
+      const image = new URL(p.image, 'https://ahmed-portfolio-oty.pages.dev/').href;
+
+      this.titleService.setTitle(fullTitle);
+      this.meta.updateTag({ name: 'description', content: description });
+      this.meta.updateTag({ property: 'og:type', content: 'article' });
+      this.meta.updateTag({ property: 'og:title', content: fullTitle });
+      this.meta.updateTag({ property: 'og:description', content: description });
+      this.meta.updateTag({ property: 'og:image', content: image });
+      this.meta.updateTag({ property: 'og:locale', content: lang === 'ar' ? 'ar_EG' : 'en_US' });
+      this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+      this.meta.updateTag({ name: 'twitter:title', content: fullTitle });
+      this.meta.updateTag({ name: 'twitter:description', content: description });
+      this.meta.updateTag({ name: 'twitter:image', content: image });
+      this.doc.documentElement.lang = lang;
+    });
+  }
 
   ngOnInit(): void {
     this.id.set(this.route.snapshot.paramMap.get('id') ?? '');

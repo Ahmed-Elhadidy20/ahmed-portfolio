@@ -29,6 +29,18 @@
       "TypeScript",
       "RTL"
     ],
+    "metrics": [
+      {
+        "value": "15",
+        "labelAr": "شاشة ونظام فرعي",
+        "labelEn": "screens and sub-systems"
+      },
+      {
+        "value": "8",
+        "labelAr": "مجموعة بيانات في Firestore",
+        "labelEn": "Firestore collections"
+      }
+    ],
     "url": "https://eh-clinic-system.pages.dev",
     "image": "img/projects/clinic-system.jpg",
     "imageAltAr": "شاشة نظام إدارة العيادة",
@@ -62,6 +74,18 @@
     "stack": [
       "Angular",
       "TypeScript"
+    ],
+    "metrics": [
+      {
+        "value": "16",
+        "labelAr": "شاشة ونظام فرعي",
+        "labelEn": "screens and sub-systems"
+      },
+      {
+        "value": "12",
+        "labelAr": "مجموعة بيانات في Firestore",
+        "labelEn": "Firestore collections"
+      }
     ],
     "url": "https://eh-pos-system.pages.dev",
     "image": "img/projects/pos-system.jpg",
@@ -97,6 +121,18 @@
       "Angular",
       "Cloudflare Pages"
     ],
+    "metrics": [
+      {
+        "value": "11",
+        "labelAr": "منتج في الكتالوج",
+        "labelEn": "products in the catalogue"
+      },
+      {
+        "value": "6",
+        "labelAr": "أقسام رئيسية",
+        "labelEn": "main categories"
+      }
+    ],
     "url": "https://futurelab-balqas.pages.dev/",
     "image": "img/projects/store.jpg",
     "imageAltAr": "لقطة من متجر فيوتشر لاب: هيرو وصفحة منتجات",
@@ -130,6 +166,18 @@
     "stack": [
       "Angular",
       "TypeScript"
+    ],
+    "metrics": [
+      {
+        "value": "5",
+        "labelAr": "صفحات خدمات",
+        "labelEn": "service pages"
+      },
+      {
+        "value": "2,049",
+        "labelAr": "سطر كود في المستودع",
+        "labelEn": "lines of code in the repo"
+      }
     ],
     "url": "https://egworlawide.pages.dev",
     "image": "img/projects/egw.jpg",
@@ -167,6 +215,18 @@
       "SCSS",
       "Charts"
     ],
+    "metrics": [
+      {
+        "value": "5",
+        "labelAr": "شاشات",
+        "labelEn": "screens"
+      },
+      {
+        "value": "1,007",
+        "labelAr": "سطر TypeScript",
+        "labelEn": "lines of TypeScript"
+      }
+    ],
     "url": "https://eh-admin-dashboard.pages.dev",
     "image": "img/projects/admin.jpg",
     "imageAltAr": "لقطة من لوحة التحكم الإدارية: كروت إحصائيات ورسم بياني وجدول طلبات",
@@ -199,6 +259,18 @@
     "stack": [
       "WordPress",
       "RTL"
+    ],
+    "metrics": [
+      {
+        "value": "5",
+        "labelAr": "صفحات",
+        "labelEn": "pages"
+      },
+      {
+        "value": "2",
+        "labelAr": "لغتين (عربي وإنجليزي)",
+        "labelEn": "languages (Arabic and English)"
+      }
     ],
     "url": "https://ahmedalhdidy7.wordpress.com",
     "image": "img/projects/wp.jpg",
