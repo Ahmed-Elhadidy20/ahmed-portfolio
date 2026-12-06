@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import type { Project } from './site-data';
-import { SEED_PROJECTS } from './site-data';
+import { REPO_BY_ID, SEED_PROJECTS } from './site-data';
 import { getDb } from './firebase.client';
 
 export type ProjectsSource = 'seed' | 'firestore';
@@ -21,6 +21,7 @@ interface ProjectDoc {
   stack?: string[];
   tags?: string[];
   url?: string;
+  repo?: string;
   image?: string;
   imageAltAr?: string;
   imageAltEn?: string;
@@ -65,6 +66,7 @@ export class ProjectsService {
           builtEn: data.builtEn ?? data.builtAr ?? [],
           stack: data.stack ?? data.tags ?? [],
           url: data.url ?? '#',
+          repo: data.repo ?? REPO_BY_ID[doc.id] ?? '',
           image: data.image ?? 'img/projects/admin.jpg',
           imageAltAr: data.imageAltAr ?? titleAr,
           imageAltEn: data.imageAltEn ?? titleEn,
