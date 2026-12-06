@@ -51,10 +51,14 @@
           </ul>
 
           <div class="service__foot">
-            <p class="price">
-              <span class="price__cur">$</span>{{ service.price }}
-              <small>{{ i18n.pick('دولار', 'USD') }}</small>
-            </p>
+            @if (service.price !== undefined) {
+              <p class="price">
+                <span class="price__cur">$</span>{{ service.price }}
+                <small>{{ i18n.pick('دولار', 'USD') }}</small>
+              </p>
+            } @else {
+              <p class="price price--quote">{{ i18n.pick('حسب الطلب', 'On request') }}</p>
+            }
             <a class="btn btn--ghost btn--sm" [href]="wa(service)" target="_blank" rel="noopener">
               {{ i18n.t('services.cta') }}
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
