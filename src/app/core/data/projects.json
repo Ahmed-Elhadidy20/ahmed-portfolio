@@ -53,12 +53,12 @@
     },
     "shots": [
       {
-        "src": "shots/clinic-1.jpg",
+        "src": "img/projects/shots/clinic-1.jpg",
         "altAr": "لوحة العيادة: مواعيد اليوم وحالتها وأرقام اليوم",
         "altEn": "The clinic dashboard: today's appointments, their status and the day's numbers"
       },
       {
-        "src": "shots/clinic-2.jpg",
+        "src": "img/projects/shots/clinic-2.jpg",
         "altAr": "قائمة المرضى بالبحث والتصدير إلى Excel وPDF",
         "altEn": "The patient list with search and export to Excel and PDF"
       }
@@ -117,12 +117,12 @@
     },
     "shots": [
       {
-        "src": "shots/pos-1.jpg",
+        "src": "img/projects/shots/pos-1.jpg",
         "altAr": "لوحة الكاشير: مبيعات اليوم ومبيعات آخر 7 أيام",
         "altEn": "The POS dashboard: today's sales and the last seven days"
       },
       {
-        "src": "shots/pos-2.jpg",
+        "src": "img/projects/shots/pos-2.jpg",
         "altAr": "شاشة المنتجات والأقسام: 11 منتج و5 أقسام",
         "altEn": "The products screen: 11 products and 5 categories"
       }
@@ -171,12 +171,12 @@
     ],
     "shots": [
       {
-        "src": "shots/store-1.jpg",
+        "src": "img/projects/shots/store-1.jpg",
         "altAr": "الصفحة الرئيسية للمتجر: الهيرو وعروض اليوم",
         "altEn": "Store home: the hero and today's deals"
       },
       {
-        "src": "shots/store-2.jpg",
+        "src": "img/projects/shots/store-2.jpg",
         "altAr": "شبكة المنتجات مع الفلاتر والترتيب",
         "altEn": "The product grid with filters and sorting"
       }
@@ -229,12 +229,12 @@
     ],
     "shots": [
       {
-        "src": "shots/egw-1.jpg",
+        "src": "img/projects/shots/egw-1.jpg",
         "altAr": "الصفحة الرئيسية لموقع EH",
         "altEn": "The EH site home page"
       },
       {
-        "src": "shots/egw-2.jpg",
+        "src": "img/projects/shots/egw-2.jpg",
         "altAr": "قسم «Who We Are» في الموقع",
         "altEn": "The site's Who We Are section"
       }
@@ -289,7 +289,7 @@
     ],
     "shots": [
       {
-        "src": "shots/admin-1.jpg",
+        "src": "img/projects/shots/admin-1.jpg",
         "altAr": "لوحة التحكم: كروت المؤشرات والرسم البياني وجدول آخر الطلبات",
         "altEn": "Dashboard: KPI cards, the revenue chart and the latest orders table"
       }
@@ -341,12 +341,12 @@
     ],
     "shots": [
       {
-        "src": "shots/wp-1.jpg",
+        "src": "img/projects/shots/wp-1.jpg",
         "altAr": "الصفحة الرئيسية على ووردبريس بالعربي والإنجليزي",
         "altEn": "The WordPress home page in Arabic and English"
       },
       {
-        "src": "shots/wp-2.jpg",
+        "src": "img/projects/shots/wp-2.jpg",
         "altAr": "صفحة الخدمات على ووردبريس",
         "altEn": "The WordPress services page"
       }
