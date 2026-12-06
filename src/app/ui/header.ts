@@ -1,10 +1,12 @@
 import { Component, HostListener, computed, effect, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { I18nService } from '../core/i18n.service';
 import { ThemeService } from '../core/theme.service';
 import { PROFILE, whatsappLink } from '../core/site-data';
 
 @Component({
   selector: 'app-header',
+  imports: [RouterLink],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
@@ -25,10 +27,10 @@ export class HeaderComponent {
   );
 
   protected readonly links = computed(() => [
-    { href: '#services', label: this.i18n.t('nav.services') },
-    { href: '#work', label: this.i18n.t('nav.work') },
-    { href: '#about', label: this.i18n.t('nav.about') },
-    { href: '#contact', label: this.i18n.t('nav.contact') },
+    { fragment: 'services', label: this.i18n.t('nav.services') },
+    { fragment: 'work', label: this.i18n.t('nav.work') },
+    { fragment: 'about', label: this.i18n.t('nav.about') },
+    { fragment: 'contact', label: this.i18n.t('nav.contact') },
   ]);
 
   constructor() {
