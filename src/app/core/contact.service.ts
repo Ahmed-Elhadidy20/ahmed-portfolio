@@ -9,25 +9,31 @@ export interface ContactMessage {
   lang: Lang;
 }
 
+export interface ContactSubmission extends ContactMessage {
+  /** Honeypot: hidden from people, filled by bots. */
+  website: string;
+  /** Milliseconds between the form appearing and the submit. */
+  elapsedMs: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ContactService {
   /**
    * Every message goes to two places: the Firestore `messages` collection (the
    * durable record) and Ahmed's inbox, through the Pages Function at
-   * /api/contact, which calls Brevo with a key that stays on the server.
+   * /api/contact, which calls Resend with a key that stays on the server.
    *
-   * Firestore decides what the visitor sees: if that write fails the typed text
-   * stays on screen and the form offers a retry.
+   * Order matters. The Firestore write runs first: if it fails the visitor sees
+   * the error state with their text still in the form, and no success is shown.
+   * The email copy is retried a few times; if every attempt fails the visitor is
+   * told to try again or use WhatsApp rather than being told it went through,
+   * because the inbox copy is the one Ahmed actually reads.
    */
-  async send(payload: ContactMessage): Promise<void> {
-    const mailed = this.email(payload);
-    try {
-      await this.store(payload);
-    } catch (error) {
-      console.warn('[contact] Firestore copy failed', error);
-      throw error;
-    }
-    if (!(await mailed)) console.warn('[contact] email copy failed');
+  async send(submission: ContactSubmission): Promise<void> {
+    const { website, elapsedMs, ...payload } = submission;
+    await this.store(payload);
+    const mailed = await this.email({ ...submission, website, elapsedMs });
+    if (!mailed) throw new Error('email copy failed');
   }
 
   private async store(payload: ContactMessage): Promise<void> {
@@ -41,17 +47,30 @@ export class ContactService {
     });
   }
 
-  private async email(payload: ContactMessage): Promise<boolean> {
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      return response.ok;
-    } catch (error) {
-      console.warn('[contact] email request failed', error);
-      return false;
+  private async email(payload: ContactSubmission): Promise<boolean> {
+    const waits = [0, 1200, 3000];
+    for (const wait of waits) {
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            accept: 'application/json',
+            'x-portfolio-form': '1',
+          },
+          body: JSON.stringify(payload),
+        });
+        if (response.ok) return true;
+        // 4xx means the request itself is wrong; retrying cannot help.
+        if (response.status >= 400 && response.status < 500 && response.status !== 429) {
+          console.warn('[contact] email rejected', response.status, await response.text().catch(() => ''));
+          return false;
+        }
+      } catch (error) {
+        console.warn('[contact] email request failed', error);
+      }
     }
+    return false;
   }
 }
