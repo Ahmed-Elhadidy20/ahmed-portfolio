@@ -2,11 +2,18 @@ rules_version = '2';
 
 // Portfolio security rules (Spark / free tier).
 // - projects: anyone can read the published project list; nobody writes from the web.
+// - testimonials: anyone can read client words; nobody writes from the web.
+//   You add a quote in the Firebase console -> Firestore -> testimonials.
 // - messages: anyone can create a contact message; nobody can read them from the web.
 //   You read enquiries in the Firebase console -> Firestore -> messages.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /projects/{projectId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /testimonials/{testimonialId} {
       allow read: if true;
       allow write: if false;
     }
