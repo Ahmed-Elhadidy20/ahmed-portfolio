@@ -11,6 +11,18 @@ export interface ServiceItem {
   waTextEn: string;
 }
 
+/**
+ * Real GitHub repos for the case studies, by project id.
+ * Only repos that actually exist are listed; the WordPress site has no repo.
+ */
+export const REPO_BY_ID: Record<string, string> = {
+  admin: 'https://github.com/Ahmed-Elhadidy20/eh-admin-dashboard',
+  pos: 'https://github.com/Ahmed-Elhadidy20/eh-pos-system',
+  clinic: 'https://github.com/Ahmed-Elhadidy20/eh-clinic-system',
+  store: 'https://github.com/Ahmed-Elhadidy20/future-lab-store',
+  egw: 'https://github.com/Ahmed-Elhadidy20/EGW',
+};
+
 export interface Project {
   id: string;
   kickerAr: string;
@@ -27,6 +39,9 @@ export interface Project {
   builtEn: string[];
   stack: string[];
   url: string;
+  repo?: string;
+  video?: string;
+  poster?: string;
   image: string;
   imageAltAr: string;
   imageAltEn: string;
