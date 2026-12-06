@@ -153,7 +153,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'video',
-    price: 20,
+    price: 25,
     titleAr: 'فيديو إعلاني بالذكاء الاصطناعي',
     titleEn: 'AI video ad',
     descAr: 'فيديو قصير ١٥–٣٠ ثانية لمشروعك: مشاهد مولّدة، تعليق صوتي، وترجمة على الشاشة.',
@@ -170,11 +170,12 @@ export const SERVICES: ServiceItem[] = [
       'Editing and on-screen captions',
       'MP4 delivered ready to publish',
     ],
-    waTextAr: 'السلام عليكم أحمد، عايز فيديو إعلاني بالذكاء الاصطناعي (20$).',
-    waTextEn: 'Hi Ahmed, I want an AI video ad ($20).',
+    waTextAr: 'السلام عليكم أحمد، عايز فيديو إعلاني بالذكاء الاصطناعي (تبدأ من 25$).',
+    waTextEn: 'Hi Ahmed, I want an AI video ad (from $25).',
   },
   {
     id: 'systems',
+    price: 350,
     titleAr: 'أنظمة إدارة الأعمال',
     titleEn: 'Business management systems',
     descAr: 'نظام واحد يدير شغل المكان اليومي: العملاء، الطلبات، المخزون والأرقام — مبني على أنجولار وقاعدة بيانات Firebase.',
@@ -196,6 +197,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'pos',
+    price: 250,
     titleAr: 'أنظمة كاشير (POS)',
     titleEn: 'POS systems',
     descAr: 'كاشير يشتغل على الكمبيوتر أو التابلت: بيع سريع، فاتورة، ومتابعة الأصناف والمبيعات — نفس اللي بنيته وشغّال في نظام الكاشير على الموقع.',
@@ -217,6 +219,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'dashboard',
+    price: 150,
     titleAr: 'لوحات تحكم إدارية',
     titleEn: 'Admin dashboards',
     descAr: 'لوحة واحدة تجمع أرقام الشغل: الإيراد، الطلبات، المخزون، والرسوم البيانية — بدل ما تفتح خمس شيتات.',
@@ -238,6 +241,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'ecommerce',
+    price: 200,
     titleAr: 'متاجر إلكترونية',
     titleEn: 'E-commerce websites',
     descAr: 'متجر يعرض المنتجات ويستقبل الطلبات: صفحة منتج، سلة، وإتمام طلب، مع لوحة لإدارة المنتجات.',
