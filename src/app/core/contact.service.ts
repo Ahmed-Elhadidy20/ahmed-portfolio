@@ -19,12 +19,17 @@ export interface ContactSubmission extends ContactMessage {
   elapsedMs: number;
 }
 
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+/** Public form id from the Web3Forms dashboard; the receiving address is set there. */
+const WEB3FORMS_ACCESS_KEY = '2a6c6380-3af9-4a29-8bff-510a2a37e421';
+
 @Injectable({ providedIn: 'root' })
 export class ContactService {
   /**
    * Every message goes to two places: the Firestore `messages` collection (the
-   * durable record) and Ahmed's inbox, through the Pages Function at
-   * /api/contact, which calls Resend with a key that stays on the server.
+   * durable record) and Ahmed's inbox, through Web3Forms. The access key is a
+   * public form id, so it is safe in client code; the address that receives the
+   * mail is a setting in the Web3Forms dashboard, not in this file.
    *
    * Order matters. The Firestore write runs first: if it fails the visitor sees
    * the error state with their text still in the form, and no success is shown.
@@ -55,16 +60,31 @@ export class ContactService {
     for (const wait of waits) {
       if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       try {
-        const response = await fetch('/api/contact', {
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
           method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            accept: 'application/json',
-            'x-portfolio-form': '1',
-          },
-          body: JSON.stringify(payload),
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: 'Portfolio contact form',
+            from_name: 'Ahmed portfolio',
+            // Web3Forms uses this field as the Reply-To, so replying reaches the visitor.
+            replyto: payload.email,
+            name: payload.name,
+            email: payload.email,
+            message: payload.message,
+            service: payload.serviceType ?? '',
+            budget: payload.budget ?? '',
+            language: payload.lang,
+            botcheck: false,
+          }),
         });
-        if (response.ok) return true;
+        if (response.ok) {
+          const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
+          if (result?.success) return true;
+          // A rejected key or blocked address is not worth retrying.
+          console.warn('[contact] email rejected by form service', result);
+          return false;
+        }
         // 4xx means the request itself is wrong; retrying cannot help.
         if (response.status >= 400 && response.status < 500 && response.status !== 429) {
           console.warn('[contact] email rejected', response.status, await response.text().catch(() => ''));
