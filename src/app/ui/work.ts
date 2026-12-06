@@ -21,6 +21,10 @@ export class WorkComponent implements OnInit {
     return `${base}-800.webp 800w, ${base}.webp 1600w`;
   }
 
+  protected isSvg(image: string): boolean {
+    return /\.svg$/i.test(image);
+  }
+
   protected jpgSrcset(image: string): string {
     const base = image.replace(/\.jpe?g$/i, '');
     return `${base}-800.jpg 800w, ${image} 1600w`;
