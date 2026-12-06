@@ -53,6 +53,7 @@
           <div class="service__foot">
             @if (service.price !== undefined) {
               <p class="price">
+                <small class="price__from">{{ i18n.pick('تبدأ من', 'From') }}</small>
                 <span class="price__cur">$</span>{{ service.price }}
                 <small>{{ i18n.pick('دولار', 'USD') }}</small>
               </p>
