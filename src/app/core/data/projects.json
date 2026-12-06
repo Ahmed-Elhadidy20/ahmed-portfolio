@@ -44,7 +44,25 @@
     "url": "https://eh-clinic-system.pages.dev",
     "image": "img/projects/clinic-system.jpg",
     "imageAltAr": "شاشة نظام إدارة العيادة",
-    "imageAltEn": "Clinic management system screen"
+    "imageAltEn": "Clinic management system screen",
+    "demo": {
+      "email": "demo@ehclinic.app",
+      "password": "Demo2026!",
+      "noteAr": "حساب للعرض، البيانات بتترجع لصفر",
+      "noteEn": "A demo account; the data resets to zero."
+    },
+    "shots": [
+      {
+        "src": "shots/clinic-1.jpg",
+        "altAr": "لوحة العيادة: مواعيد اليوم وحالتها وأرقام اليوم",
+        "altEn": "The clinic dashboard: today's appointments, their status and the day's numbers"
+      },
+      {
+        "src": "shots/clinic-2.jpg",
+        "altAr": "قائمة المرضى بالبحث والتصدير إلى Excel وPDF",
+        "altEn": "The patient list with search and export to Excel and PDF"
+      }
+    ]
   },
   {
     "id": "pos",
@@ -90,7 +108,25 @@
     "url": "https://eh-pos-system.pages.dev",
     "image": "img/projects/pos-system.jpg",
     "imageAltAr": "شاشة نظام الكاشير",
-    "imageAltEn": "POS system screen"
+    "imageAltEn": "POS system screen",
+    "demo": {
+      "email": "demo@ehpos.app",
+      "password": "Demo2026!",
+      "noteAr": "حساب للعرض، البيانات بتترجع لصفر",
+      "noteEn": "A demo account; the data resets to zero."
+    },
+    "shots": [
+      {
+        "src": "shots/pos-1.jpg",
+        "altAr": "لوحة الكاشير: مبيعات اليوم ومبيعات آخر 7 أيام",
+        "altEn": "The POS dashboard: today's sales and the last seven days"
+      },
+      {
+        "src": "shots/pos-2.jpg",
+        "altAr": "شاشة المنتجات والأقسام: 11 منتج و5 أقسام",
+        "altEn": "The products screen: 11 products and 5 categories"
+      }
+    ]
   },
   {
     "id": "store",
