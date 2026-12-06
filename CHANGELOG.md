@@ -3,6 +3,48 @@
 What changed on the portfolio, newest first. Every entry names the files it touched so a
 future change starts from the right place.
 
+## 2026-12-06 - Phase 2: services, testimonials, project order, live card screenshots
+
+### Added
+
+- **Seven services** with real scope wording, each with a "from" price shown in one currency
+  form ("تبدأ من 30 دولار" / "From $30").
+  Files: `src/app/core/site-data.ts`, `src/app/core/i18n.ts` (`services.from`).
+- **Testimonials section** that renders nothing at all while the Firestore collection is
+  empty, so no praise is ever invented.
+  Files: `src/app/core/testimonials.service.ts` (new), `src/app/ui/testimonials.ts` (new),
+  `src/app/app.ts`, `src/app/app.html`.
+- **Live screenshots** of the clinic and POS systems for their case-study cards, committed as
+  SVG wrappers with the JPEG inside because the GitHub upload widget cannot commit binary
+  files from the agent browser.
+  Files: `public/img/projects/clinic-system.svg` (new), `public/img/projects/pos-system.svg`
+  (new).
+
+### Changed
+
+- **Project order** follows the order Ahmed asked for, and the list now comes from the
+  repository instead of the Firestore `projects` collection: clinic, POS, store, EGW, admin,
+  WordPress. The `projects` collection is left in place but unused; contact messages still
+  use Firestore.
+  Files: `src/app/core/projects.service.ts`, `src/app/core/site-data.ts`.
+- **Clinic and POS copy** describes what the systems actually do: invoices and payments,
+  revenue reports, doctor schedules with slots, employee accounts with roles and permissions,
+  and Excel/PDF/CSV export.
+  Files: `src/app/core/site-data.ts`.
+- **Card images** render without the webp/srcset variants when the file is an SVG.
+  Files: `src/app/ui/work.html`, `src/app/ui/work.ts`.
+
+### Not done
+
+- **Project videos**: short, silent, lazy-loaded, one per project with a still image before
+  they load. Parked, because a video is a binary file and the only commit route available to
+  the agent cannot write binary files.
+
+### Note
+
+- `public/img/projects/clinic.jpg`, `pos.jpg` and their `-800`/`.webp` variants are no longer
+  referenced by the cards. Left in the repository rather than deleted.
+
 ## 2026-12-06 - Phase 1: project pages, navigation, contact-form hardening
 
 ### Added
