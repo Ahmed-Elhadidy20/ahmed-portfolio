@@ -1,14 +1,6 @@
 <a class="skip-link" href="#main">{{ i18n.t('a11y.skip') }}</a>
 <app-header />
 <main id="main">
-  @if (!isDetail()) {
-    <app-hero />
-    <app-services />
-    <app-work />
-    <app-about />
-    <app-contact />
-    <app-testimonials />
-  }
   <router-outlet />
 </main>
 <app-footer />

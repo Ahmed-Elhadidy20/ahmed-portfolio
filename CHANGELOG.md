@@ -1,3 +1,70 @@
+## 2026-12-06 - Phase 3: routes, language URLs, content files, fonts, images, a11y test
+
+### Changed
+
+- **The home page is a route** (`/`), not a condition inside `app.html`. `HomeComponent`
+  composes the sections; the shell (`app.ts`) holds only the header, the outlet and the
+  footer. Coming back from a project page no longer rebuilds every section, and cards now
+  navigate with `routerLink` instead of a full page load.
+  Files: `src/app/ui/home.ts` (new), `src/app/app.html`, `src/app/app.ts`,
+  `src/app/app.routes.ts`, `src/app/ui/work.html`, `src/app/ui/work.ts`.
+- **Language URLs**: `/ar` and `/en` (with `/ar/work/:id` and `/en/work/:id`) set the
+  language and direction from the URL; the toggle navigates to the other language instead
+  of only flipping a signal, and in-site links keep the prefix. `index.html` declares
+  `hreflang` for `ar`, `en` and `x-default`, and the canonical link is rewritten per route.
+  Files: `src/app/app.routes.ts`, `src/app/app.ts`, `src/app/core/i18n.service.ts`,
+  `src/app/ui/header.ts`, `src/app/ui/header.html`, `src/app/ui/footer.ts`,
+  `src/app/ui/footer.html`, `src/app/ui/project-detail.ts`, `src/index.html`.
+- **Content lives in JSON**: projects and services moved out of `site-data.ts` into
+  `src/app/core/data/projects.json` and `services.json`. Copy, order, links and prices are
+  edited there; the TypeScript interfaces stay the contract.
+  Files: `src/app/core/data/*.json` (new), `src/app/core/site-data.ts`, `tsconfig.json`
+  (`resolveJsonModule`).
+- **Fonts**: the Cyrillic, Greek and Vietnamese subsets were never used by an English or
+  Arabic page. Their `@font-face` rules are gone and so are the files: 52 woff2 files
+  (1.2 MB) became 24 (688 KB). Every weight that is actually used stays: 400/500/600/700
+  for both Sans families and 400/500 for the Mono. No mono weight was unused.
+  Files: `src/fonts.scss`, `public/fonts/*` (28 files removed).
+- **Images**: AVIF next to the WebP for every case-study picture, and the two live
+  screenshots that were committed as base64 inside SVG wrappers are real JPEG files now
+  with their own WebP and AVIF variants. The clinic and POS cards drop from 160 KB each to
+  about 36 KB.
+  Files: `src/app/ui/work.html`, `src/app/ui/work.ts`, `src/app/ui/project-detail.ts`,
+  `src/app/core/data/projects.json`, `public/img/projects/*` (new jpg, webp and avif).
+- **Reduced motion**: the fixed grain layer is removed and the stack marquee stops for
+  visitors who ask for reduced motion.
+  Files: `src/styles.scss`.
+- **Light-theme contrast**: `--accent` (#e8581b) reads at 3.3:1 on the light background, so
+  accent-coloured text now uses a deeper `--accent-text` (#b0420d, 5.1:1 or better). The
+  dark theme is unchanged.
+  Files: `src/styles.scss`, `src/app/ui/*.scss`.
+- **Hero and prices (approved copy)**: the line under the name is now the outcome
+  ("بنيت أنظمة كاشير وعيادة كاملة، شغالة على النت، تقدر تجربها دلوقتي") with the role as the
+  sub-line; work comes before services; every service shows its EGP figure under the USD
+  one; the contact form asks for the service type and a budget range.
+  Files: `src/app/core/i18n.ts`, `src/app/ui/hero.html`, `src/app/ui/services.html`,
+  `src/app/ui/services.ts`, `src/app/ui/contact.html`, `src/app/ui/contact.ts`,
+  `src/app/core/contact.service.ts`, `functions/api/contact.ts`.
+
+### Added
+
+- **One accessibility test in CI**: `tests/a11y.spec.ts` runs axe (WCAG 2.1 A/AA) on the
+  English home, the Arabic home, a project page and the home page in the light theme. It
+  runs against the built site through `scripts/serve-dist.mjs`.
+  Files: `tests/a11y.spec.ts` (new), `playwright.config.ts` (new),
+  `scripts/serve-dist.mjs` (new), `package.json`.
+  A ready-to-use workflow file sits at `.github/workflows/a11y.yml` in the working tree but
+  is not committed: committing a workflow needs a token with the `workflow` scope.
+
+### Not done
+
+- **Prerendering**: `/ar` and `/en` are still one client-rendered document each, so a
+  crawler that does not run JavaScript sees the English HTML at both URLs. hreflang and
+  canonicals are declared, and Google renders the page, but static HTML per language would
+  need Angular prerendering and a server entry, which is a bigger change than this pass.
+- **`clinic-system.svg` and `pos-system.svg`** are no longer referenced; they are left in
+  the repository because the commit route used here cannot delete files in bulk.
+
 # Changelog
 
 What changed on the portfolio, newest first. Every entry names the files it touched so a

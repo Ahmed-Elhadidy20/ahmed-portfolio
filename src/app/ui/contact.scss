@@ -37,7 +37,7 @@
 }
 
 .channels a:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   transform: translateY(-2px);
 }
 
@@ -50,7 +50,7 @@
   border-radius: 12px;
   background: var(--surface-2);
   border: 1px solid var(--line);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .channels__body {
@@ -103,6 +103,7 @@ label {
 }
 
 input,
+select,
 textarea {
   width: 100%;
   padding: 12px 14px;
@@ -122,9 +123,10 @@ textarea::placeholder {
 }
 
 input:focus,
+select:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   box-shadow: 0 0 0 3px var(--glow);
 }
 
@@ -148,7 +150,7 @@ textarea[aria-invalid='true'] {
 }
 
 .alert a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -199,7 +201,7 @@ textarea[aria-invalid='true'] {
   height: 56px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 16%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .done__title {

@@ -45,7 +45,7 @@
   border-radius: 13px;
   border: 1px solid var(--line);
   background: var(--surface-2);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .service__index {
@@ -86,7 +86,7 @@
 .service__list svg {
   flex: none;
   margin-top: 5px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .service__foot {
@@ -96,6 +96,17 @@
   gap: 14px;
   margin-top: auto;
   padding-top: 22px;
+}
+
+.price-block {
+  display: grid;
+  gap: 2px;
+}
+
+.price__egp {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 .price {
@@ -110,7 +121,7 @@
 
 .price__cur {
   font-size: 1.05rem;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .price small {

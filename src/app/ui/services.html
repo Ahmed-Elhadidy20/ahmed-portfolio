@@ -51,22 +51,27 @@
           </ul>
 
           <div class="service__foot">
-            @if (service.price !== undefined) {
-              @if (i18n.isAr()) {
-                <p class="price">
-                  <small class="price__from">{{ i18n.t('services.from') }}</small>
-                  {{ service.price }}
-                  <small>{{ i18n.t('services.currency') }}</small>
-                </p>
+            <div class="price-block">
+              @if (service.price !== undefined) {
+                @if (i18n.isAr()) {
+                  <p class="price">
+                    <small class="price__from">{{ i18n.t('services.from') }}</small>
+                    {{ service.price }}
+                    <small>{{ i18n.t('services.currency') }}</small>
+                  </p>
+                } @else {
+                  <p class="price">
+                    <small class="price__from">{{ i18n.t('services.from') }}</small>
+                    <span class="price__cur">$</span>{{ service.price }}
+                  </p>
+                }
+                @if (service.priceEgp !== undefined) {
+                  <p class="price__egp">≈ {{ egp(service) }} {{ i18n.t('services.egp') }}</p>
+                }
               } @else {
-                <p class="price">
-                  <small class="price__from">{{ i18n.t('services.from') }}</small>
-                  <span class="price__cur">$</span>{{ service.price }}
-                </p>
+                <p class="price price--quote">{{ i18n.pick('حسب الطلب', 'On request') }}</p>
               }
-            } @else {
-              <p class="price price--quote">{{ i18n.pick('حسب الطلب', 'On request') }}</p>
-            }
+            </div>
             <a class="btn btn--ghost btn--sm" [href]="wa(service)" target="_blank" rel="noopener">
               {{ i18n.t('services.cta') }}
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

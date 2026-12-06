@@ -1,6 +1,6 @@
 <header class="bar" [class.is-stuck]="scrolled()">
   <div class="bar__inner container">
-    <a class="brand" routerLink="/" (click)="closeMenu()">
+    <a class="brand" [routerLink]="homePath()" (click)="closeMenu()">
       <span class="brand__mark" aria-hidden="true"><i></i><b>EH</b></span>
       <span class="brand__text">
         <strong>{{ i18n.pick(profile.nameAr, profile.nameEn) }}</strong>
@@ -10,7 +10,7 @@
 
     <nav class="nav" [attr.aria-label]="i18n.t('nav.primary')">
       @for (link of links(); track link.fragment) {
-        <a [routerLink]="['/']" [fragment]="link.fragment">{{ link.label }}</a>
+        <a [routerLink]="homePath()" [fragment]="link.fragment">{{ link.label }}</a>
       }
     </nav>
 
@@ -34,7 +34,7 @@
         }
       </button>
 
-      <button type="button" class="icon lang" (click)="i18n.toggle()" [attr.aria-label]="i18n.t('lang.short') + ' — ' + i18n.t('lang.toggle')" [attr.title]="i18n.t('lang.toggle')">
+      <button type="button" class="icon lang" (click)="switchLang()" [attr.aria-label]="i18n.t('lang.short') + ' — ' + i18n.t('lang.toggle')" [attr.title]="i18n.t('lang.toggle')">
         {{ i18n.t('lang.short') }}
       </button>
 
@@ -69,7 +69,7 @@
     </button>
     <nav class="sheet__nav" [attr.aria-label]="i18n.t('nav.sheet')">
       @for (link of links(); track link.fragment) {
-        <a [routerLink]="['/']" [fragment]="link.fragment" (click)="closeMenu()">{{ link.label }}</a>
+        <a [routerLink]="homePath()" [fragment]="link.fragment" (click)="closeMenu()">{{ link.label }}</a>
       }
     </nav>
     <a class="btn btn--primary sheet__cta" [href]="waHref()" target="_blank" rel="noopener" (click)="closeMenu()">
@@ -89,5 +89,5 @@
     </svg>
     {{ i18n.t('nav.cta') }}
   </a>
-  <a class="btn btn--ghost" routerLink="/" fragment="work">{{ i18n.t('nav.work') }}</a>
+  <a class="btn btn--ghost" [routerLink]="homePath()" fragment="work">{{ i18n.t('nav.work') }}</a>
 </div>

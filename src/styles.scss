@@ -6,6 +6,8 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --accent: #ff6a2b;
   --accent-2: #ffb02e;
+  /* Accent used for text, which needs 4.5:1 against the surface behind it. */
+  --accent-text: #ff6a2b;
   --container: 1200px;
   --radius-lg: 24px;
   --radius-md: 16px;
@@ -40,6 +42,8 @@ html[data-theme='light'] {
   --shadow: 0 22px 60px -26px rgba(15, 20, 30, 0.35);
   --glow: rgba(255, 106, 43, 0.16);
   --accent: #e8581b;
+  /* #e8581b reads at 3.3:1 on the light background, so text uses a deeper orange. */
+  --accent-text: #b0420d;
   color-scheme: light;
 }
 
@@ -160,7 +164,7 @@ ul {
 
 .eyebrow b {
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .eyebrow::before {
@@ -238,8 +242,8 @@ html[lang='ar'] .section-title {
 }
 
 .btn--ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
 }
 
 .btn--sm {
@@ -318,6 +322,15 @@ html[lang='ar'] .section-title {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  /* The fixed grain layer costs paint on every scroll frame; motion-sensitive
+     visitors are the ones most likely to feel it, so it goes away for them. */
+  .grain {
+    display: none;
+  }
+  .marquee__track {
+    animation: none;
+    transform: none;
   }
   *,
   *::before,

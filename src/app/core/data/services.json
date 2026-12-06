@@ -1,0 +1,163 @@
+[
+  {
+    "id": "landing",
+    "price": 30,
+    "titleAr": "صفحة هبوط احترافية",
+    "titleEn": "Landing page",
+    "descAr": "صفحة واحدة تعرّف مشروعك وتحوّل الزائر لعميل: هيرو، خدمات، أسئلة شائعة، ونموذج تواصل.",
+    "descEn": "One focused page that turns visitors into customers: hero, services, FAQ and a contact form.",
+    "featuresAr": [
+      "تصميم متجاوب يبان صح على الموبايل",
+      "عربي RTL أو إنجليزي",
+      "نموذج تواصل يوصل على واتساب أو إيميل",
+      "نشر مجاني على Cloudflare Pages"
+    ],
+    "featuresEn": [
+      "Responsive, mobile-first layout",
+      "Arabic RTL or English",
+      "Contact form wired to WhatsApp or email",
+      "Free deployment on Cloudflare Pages"
+    ],
+    "waTextAr": "السلام عليكم أحمد، عايز صفحة هبوط (تبدأ من 30 دولار) لمشروعي.",
+    "waTextEn": "Hi Ahmed, I want a landing page (from $30) for my project.",
+    "priceEgp": 1600
+  },
+  {
+    "id": "site",
+    "price": 80,
+    "titleAr": "موقع كامل أكبر",
+    "titleEn": "Full website",
+    "descAr": "موقع بعدة صفحات ولوحة تحكم بسيطة تدير منها المحتوى، مربوط بقاعدة بيانات Firebase.",
+    "descEn": "A multi-page site with a simple admin panel to manage content, connected to Firebase.",
+    "featuresAr": [
+      "عدة صفحات (رئيسية، خدمات، أعمال، تواصل)",
+      "لوحة تحكم لإضافة وتعديل المحتوى",
+      "Firebase (Firestore + Auth)",
+      "تحسين أساسي لمحركات البحث"
+    ],
+    "featuresEn": [
+      "Multiple pages (home, services, work, contact)",
+      "Admin panel to add and edit content",
+      "Firebase (Firestore + Auth)",
+      "Basic SEO setup"
+    ],
+    "waTextAr": "السلام عليكم أحمد، عايز موقع كامل (تبدأ من 80 دولار) لمشروعي.",
+    "waTextEn": "Hi Ahmed, I want a full website (from $80) for my project.",
+    "priceEgp": 4300
+  },
+  {
+    "id": "video",
+    "price": 25,
+    "titleAr": "فيديو إعلاني بالذكاء الاصطناعي",
+    "titleEn": "AI video ad",
+    "descAr": "فيديو قصير ١٥–٣٠ ثانية لمشروعك: مشاهد مولّدة، تعليق صوتي، وترجمة على الشاشة.",
+    "descEn": "A 15–30 second ad for your project: generated scenes, voiceover and on-screen captions.",
+    "featuresAr": [
+      "مقاس عمودي جاهز للريلز والستوري",
+      "تعليق صوتي عربي",
+      "مونتاج وترجمة على الشاشة",
+      "تسليم MP4 جاهز للنشر"
+    ],
+    "featuresEn": [
+      "Vertical format ready for reels and stories",
+      "Arabic voiceover",
+      "Editing and on-screen captions",
+      "MP4 delivered ready to publish"
+    ],
+    "waTextAr": "السلام عليكم أحمد، عايز فيديو إعلاني بالذكاء الاصطناعي (تبدأ من 25 دولار).",
+    "waTextEn": "Hi Ahmed, I want an AI video ad (from $25).",
+    "priceEgp": 1400
+  },
+  {
+    "id": "systems",
+    "price": 350,
+    "titleAr": "أنظمة إدارة الأعمال",
+    "titleEn": "Business management systems",
+    "descAr": "نظام واحد يدير شغل المكان اليومي: العملاء، الطلبات، المخزون والأرقام — مبني على أنجولار وقاعدة بيانات Firebase.",
+    "descEn": "One system for the daily running of a business: customers, orders, stock and the numbers, built on Angular and Firebase.",
+    "featuresAr": [
+      "شاشات لإدخال البيانات ومتابعتها",
+      "أرقام اليوم وتقارير في نظرة واحدة",
+      "صلاحيات لكل مستخدم",
+      "واجهة عربية RTL كاملة"
+    ],
+    "featuresEn": [
+      "Screens to enter and follow the data",
+      "Today's numbers and reports at a glance",
+      "A role for each user",
+      "Full Arabic RTL interface"
+    ],
+    "waTextAr": "السلام عليكم أحمد، محتاج نظام إدارة أعمال لمشروعي (تبدأ من 350 دولار).",
+    "waTextEn": "Hi Ahmed, I need a business management system (from $350).",
+    "priceEgp": 18900
+  },
+  {
+    "id": "pos",
+    "price": 250,
+    "titleAr": "أنظمة كاشير (POS)",
+    "titleEn": "POS systems",
+    "descAr": "كاشير يشتغل على الكمبيوتر أو التابلت: بيع سريع، فاتورة، ومتابعة الأصناف والمبيعات — نفس اللي بنيته وشغّال في نظام الكاشير على الموقع.",
+    "descEn": "A till that runs on a computer or tablet: fast selling, receipts, and stock and sales you can follow. The same build as the live POS system on this site.",
+    "featuresAr": [
+      "بيع بالأصناف السريعة والباركود",
+      "فاتورة وطباعة",
+      "متابعة المخزون بعد كل بيع",
+      "تقرير مبيعات اليوم"
+    ],
+    "featuresEn": [
+      "Quick-item and barcode selling",
+      "Receipt and printing",
+      "Stock that moves with every sale",
+      "A daily sales report"
+    ],
+    "waTextAr": "السلام عليكم أحمد، محتاج نظام كاشير لمحلي (تبدأ من 250 دولار).",
+    "waTextEn": "Hi Ahmed, I need a POS system (from $250).",
+    "priceEgp": 13500
+  },
+  {
+    "id": "dashboard",
+    "price": 150,
+    "titleAr": "لوحات تحكم إدارية",
+    "titleEn": "Admin dashboards",
+    "descAr": "لوحة واحدة تجمع أرقام الشغل: الإيراد، الطلبات، المخزون، والرسوم البيانية — بدل ما تفتح خمس شيتات.",
+    "descEn": "One screen that pulls the numbers together: revenue, orders, stock and charts, instead of five spreadsheets.",
+    "featuresAr": [
+      "رسوم بيانية للاتجاهات",
+      "جداول بفلترة وبحث",
+      "تعديل البيانات من نفس المكان",
+      "تعمل على الموبايل"
+    ],
+    "featuresEn": [
+      "Charts for the trends",
+      "Tables with filter and search",
+      "Edit the data from the same screen",
+      "Works on a phone"
+    ],
+    "waTextAr": "السلام عليكم أحمد، محتاج لوحة تحكم إدارية لمشروعي (تبدأ من 150 دولار).",
+    "waTextEn": "Hi Ahmed, I need an admin dashboard (from $150).",
+    "priceEgp": 8100
+  },
+  {
+    "id": "ecommerce",
+    "price": 200,
+    "titleAr": "متاجر إلكترونية",
+    "titleEn": "E-commerce websites",
+    "descAr": "متجر يعرض المنتجات ويستقبل الطلبات: صفحة منتج، سلة، وإتمام طلب، مع لوحة لإدارة المنتجات.",
+    "descEn": "A store that shows the products and takes orders: product page, cart and checkout, with a panel to manage the products.",
+    "featuresAr": [
+      "كتالوج منتجات بالصور",
+      "سلة وإتمام الطلب",
+      "الطلب يوصل على واتساب أو إيميل",
+      "إدارة المنتجات من لوحة تحكم"
+    ],
+    "featuresEn": [
+      "A product catalogue with photos",
+      "Cart and checkout",
+      "Orders arrive on WhatsApp or email",
+      "Manage the products from a panel"
+    ],
+    "waTextAr": "السلام عليكم أحمد، محتاج متجر إلكتروني لمشروعي (تبدأ من 200 دولار).",
+    "waTextEn": "Hi Ahmed, I need an online store (from $200).",
+    "priceEgp": 10800
+  }
+]

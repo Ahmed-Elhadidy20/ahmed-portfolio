@@ -116,6 +116,29 @@
             }
           </div>
 
+          <div class="field">
+            <label for="serviceType">{{ i18n.t('form.service') }}</label>
+            <select id="serviceType" formControlName="serviceType">
+              <option value="">{{ i18n.t('form.service.choose') }}</option>
+              <option value="pos">{{ i18n.t('form.service.pos') }}</option>
+              <option value="clinic">{{ i18n.t('form.service.clinic') }}</option>
+              <option value="site">{{ i18n.t('form.service.site') }}</option>
+              <option value="other">{{ i18n.t('form.service.other') }}</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="budget">{{ i18n.t('form.budget') }}</label>
+            <select id="budget" formControlName="budget">
+              <option value="">{{ i18n.t('form.budget.choose') }}</option>
+              <option value="lt5k">{{ i18n.t('form.budget.low') }}</option>
+              <option value="5to10k">{{ i18n.t('form.budget.mid') }}</option>
+              <option value="10to20k">{{ i18n.t('form.budget.high') }}</option>
+              <option value="gt20k">{{ i18n.t('form.budget.top') }}</option>
+              <option value="unsure">{{ i18n.t('form.budget.unsure') }}</option>
+            </select>
+          </div>
+
           <div class="hp" aria-hidden="true">
             <label for="hp_note">Leave this field empty</label>
             <input id="hp_note" type="text" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true" />

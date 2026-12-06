@@ -11,7 +11,7 @@ import { RevealDirective } from '../core/reveal.directive';
     <section class="section detail">
       <div class="container">
         @if (project(); as p) {
-          <a class="back" routerLink="/" fragment="work">
+          <a class="back" [routerLink]="homePath()" fragment="work">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 12H5M11 18l-6-6 6-6" />
             </svg>
@@ -46,6 +46,7 @@ import { RevealDirective } from '../core/reveal.directive';
 
           <figure class="detail__media" appReveal>
             <picture>
+              <source type="image/avif" [srcset]="avifSrcset(p.image)" sizes="(min-width: 900px) 1000px, 92vw" />
               <source type="image/webp" [srcset]="webpSrcset(p.image)" sizes="(min-width: 900px) 1000px, 92vw" />
               <img
                 [src]="p.image"
@@ -83,14 +84,14 @@ import { RevealDirective } from '../core/reveal.directive';
           </div>
 
           <footer class="detail__foot" appReveal>
-            <a class="btn btn--primary" routerLink="/" fragment="contact">
+            <a class="btn btn--primary" [routerLink]="homePath()" fragment="contact">
               {{ i18n.pick('تحب حاجة زي دي؟ كلمني', 'Want something like this? Talk to me') }}
             </a>
           </footer>
         } @else {
           <p class="detail__missing">
             {{ i18n.pick('المشروع غير موجود.', 'Project not found.') }}
-            <a routerLink="/">{{ i18n.pick('ارجع للرئيسية', 'Back home') }}</a>
+            <a [routerLink]="homePath()">{{ i18n.pick('ارجع للرئيسية', 'Back home') }}</a>
           </p>
         }
       </div>
@@ -191,6 +192,8 @@ export class ProjectDetailComponent implements OnInit {
   protected readonly i18n = inject(I18nService);
   private readonly store = inject(ProjectsService);
   private readonly route = inject(ActivatedRoute);
+  /** Back to the home page in the language the visitor is reading. */
+  protected readonly homePath = computed(() => this.i18n.basePath());
 
   private readonly id = signal('');
   protected readonly project = computed(() =>
@@ -201,6 +204,12 @@ export class ProjectDetailComponent implements OnInit {
     this.id.set(this.route.snapshot.paramMap.get('id') ?? '');
     this.store.load();
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }
+
+  /** AVIF first: the same picture at about a third less than the WebP. */
+  protected avifSrcset(image: string): string {
+    const base = image.replace(/\.jpe?g$/i, '');
+    return `${base}-800.avif 800w, ${base}.avif 1600w`;
   }
 
   protected webpSrcset(image: string): string {

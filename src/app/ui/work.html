@@ -11,7 +11,7 @@
         <article class="case" appReveal>
           <a
             class="case__media"
-            [attr.href]="'/work/' + project.id"
+            [routerLink]="['/', i18n.lang(), 'work', project.id]"
             [attr.aria-label]="i18n.pick(project.titleAr, project.titleEn)"
           >
             @if (isSvg(project.image)) {
@@ -25,6 +25,7 @@
               />
             } @else {
               <picture>
+                <source type="image/avif" [srcset]="avifSrcset(project.image)" [sizes]="sizes" />
                 <source type="image/webp" [srcset]="webpSrcset(project.image)" [sizes]="sizes" />
                 <img
                   [src]="project.image"
@@ -63,7 +64,7 @@
                   <li class="tag">{{ tag }}</li>
                 }
               </ul>
-              <a class="case__link" [attr.href]="'/work/' + project.id">
+              <a class="case__link" [routerLink]="['/', i18n.lang(), 'work', project.id]">
                 {{ i18n.pick('اقرأ تفاصيل المشروع', 'Read the case') }}
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" />

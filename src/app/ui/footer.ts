@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../core/i18n.service';
 import { PROFILE } from '../core/site-data';
@@ -13,4 +13,5 @@ export class FooterComponent {
   protected readonly i18n = inject(I18nService);
   protected readonly profile = PROFILE;
   protected readonly year = new Date().getFullYear();
+  protected readonly homePath = computed(() => this.i18n.basePath());
 }

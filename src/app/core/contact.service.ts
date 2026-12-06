@@ -7,6 +7,9 @@ export interface ContactMessage {
   email: string;
   message: string;
   lang: Lang;
+  /** Which system the visitor wants, and the budget range they picked. */
+  serviceType?: string;
+  budget?: string;
 }
 
 export interface ContactSubmission extends ContactMessage {

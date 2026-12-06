@@ -8,6 +8,8 @@ export class I18nService {
   readonly lang = signal<Lang>(this.readStored());
   readonly dir = computed(() => (this.lang() === 'ar' ? 'rtl' : 'ltr'));
   readonly isAr = computed(() => this.lang() === 'ar');
+  /** The URL prefix for the current language: `/ar` or `/en`. */
+  readonly basePath = computed(() => `/${this.lang()}`);
 
   constructor() {
     effect(() => {
@@ -37,6 +39,11 @@ export class I18nService {
 
   toggle(): void {
     this.lang.set(this.lang() === 'ar' ? 'en' : 'ar');
+  }
+
+  /** Called on every navigation: `/ar/...` forces Arabic, `/en/...` forces English. */
+  applyRouteLang(lang: Lang | null): void {
+    if (lang && lang !== this.lang()) this.lang.set(lang);
   }
 
   private readStored(): Lang {

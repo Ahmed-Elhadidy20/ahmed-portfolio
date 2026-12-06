@@ -1,0 +1,208 @@
+[
+  {
+    "id": "clinic",
+    "repo": "https://github.com/Ahmed-Elhadidy20/eh-clinic-system",
+    "kickerAr": "نظام كامل · مباشر",
+    "kickerEn": "Full system · Live",
+    "titleAr": "نظام إدارة عيادة",
+    "titleEn": "Clinic management system",
+    "summaryAr": "نظام كامل للعيادة: مواعيد بفترات زمنية، ملفات مرضى وروشتات، جداول أطباء، فواتير ومدفوعات، تقارير، وصلاحيات مستخدمين — مع تصدير Excel وPDF وCSV.",
+    "summaryEn": "A complete clinic system: slot-based appointments, patient records and prescriptions, doctor schedules, invoices and payments, reports and user roles, with Excel, PDF and CSV export.",
+    "problemAr": "الاستقبال بيتعامل مع المواعيد وملفات المرضى وأرقام اليوم في أكثر من مكان، والملفات بتتوه.",
+    "problemEn": "The front desk juggles appointments, patient records and the day numbers in more than one place, and records go missing.",
+    "resultAr": "مواعيد النهارده وملفات المرضى وملخص الأسبوع في شاشة واحدة، والاستقبال بيستخدمها من غير تدريب.",
+    "resultEn": "Today's appointments, the patient records and the week summary in one screen the front desk uses without training.",
+    "builtAr": [
+      "مواعيد وحجز بفترات، وملفات مرضى وروشتات",
+      "جداول أطباء وخدمات وأسعار",
+      "فواتير ومدفوعات وتقارير إيراد",
+      "مستخدمون بأدوار وصلاحيات، وتصدير Excel وPDF وCSV"
+    ],
+    "builtEn": [
+      "Appointments with slots, patient records and prescriptions",
+      "Doctor schedules, services and prices",
+      "Invoices, payments and revenue reports",
+      "Users with roles and permissions, plus Excel, PDF and CSV export"
+    ],
+    "stack": [
+      "Angular",
+      "TypeScript",
+      "RTL"
+    ],
+    "url": "https://eh-clinic-system.pages.dev",
+    "image": "img/projects/clinic-system.jpg",
+    "imageAltAr": "شاشة نظام إدارة العيادة",
+    "imageAltEn": "Clinic management system screen"
+  },
+  {
+    "id": "pos",
+    "repo": "https://github.com/Ahmed-Elhadidy20/eh-pos-system",
+    "kickerAr": "نظام كامل · مباشر",
+    "kickerEn": "Full system · Live",
+    "titleAr": "نظام كاشير (POS)",
+    "titleEn": "POS system",
+    "summaryAr": "نظام كاشير كامل: بيع بالباركود، خصومات، دفع وطباعة فاتورة، مخزون ومشتريات وموردين، ورديات وخزينة، وتقارير — مع صلاحيات لكل مستخدم.",
+    "summaryEn": "A complete POS: barcode selling, discounts, payment and printed receipts, stock, purchases and suppliers, shifts and the cash drawer, reports and per-user permissions.",
+    "problemAr": "المحل بيبيع ويسجل في دفتر أو شيت، فالمخزون وأرقام اليوم مش دقيقة وآخر اليوم بيضيع في الجمع.",
+    "problemEn": "The shop sells and writes it down in a notebook or a sheet, so stock and the daily numbers are never accurate.",
+    "resultAr": "كل بيع بيتسجل في وقته، والمخزون وأرقام اليوم بتتحدث لوحدها.",
+    "resultEn": "Every sale is recorded as it happens, and stock and the day numbers update themselves.",
+    "builtAr": [
+      "كاشير بباركود وخصومات وطباعة فاتورة",
+      "مخزون ومشتريات وموردين وتنبيهات نقص",
+      "عملاء وآجل وورديات وخزينة",
+      "تقارير ومستخدمون بصلاحيات"
+    ],
+    "builtEn": [
+      "Cashier with barcode, discounts and printed receipts",
+      "Stock, purchases, suppliers and low-stock alerts",
+      "Customers, credit, shifts and the cash drawer",
+      "Reports and users with permissions"
+    ],
+    "stack": [
+      "Angular",
+      "TypeScript"
+    ],
+    "url": "https://eh-pos-system.pages.dev",
+    "image": "img/projects/pos-system.jpg",
+    "imageAltAr": "شاشة نظام الكاشير",
+    "imageAltEn": "POS system screen"
+  },
+  {
+    "id": "store",
+    "repo": "https://github.com/Ahmed-Elhadidy20/future-lab-store",
+    "kickerAr": "متجري · مباشر",
+    "kickerEn": "My own store · live",
+    "titleAr": "متجر فيوتشر لاب",
+    "titleEn": "Future Lab store",
+    "summaryAr": "متجري الإلكتروني: كتالوج وأقسام، سلة جانبية، وطلب بيوصل على واتساب برسالة جاهزة.",
+    "summaryEn": "My own online store: catalogue with categories, a side cart, and an order that lands on WhatsApp as a prepared message.",
+    "problemAr": "محل الإلكترونيات بتاعي في بلقاس كان محتاج واجهة أونلاين يشوف فيها العميل المنتجات ويبعت طلبه.",
+    "problemEn": "My own electronics shop in Belqas needed a storefront online where a customer can see products and send an order.",
+    "resultAr": "واجهة المتجر والسلة شغالين. لسه بضيف بيانات المنتجات قبل ما يستقبل طلبات فعلية.",
+    "resultEn": "The storefront and cart are live. I am still loading the product data before it takes real orders.",
+    "builtAr": [
+      "كتالوج منتجات بأقسام وكروت أسعار",
+      "سلة جانبية بالكميات والإجمالي",
+      "إرسال الطلب على واتساب برسالة مجهزة",
+      "منشور على Cloudflare Pages"
+    ],
+    "builtEn": [
+      "Catalogue with categories and price cards",
+      "Side cart with quantities and totals",
+      "Order handoff to WhatsApp with a prepared message",
+      "Deployed on Cloudflare Pages"
+    ],
+    "stack": [
+      "Angular",
+      "Cloudflare Pages"
+    ],
+    "url": "https://futurelab-balqas.pages.dev/",
+    "image": "img/projects/store.jpg",
+    "imageAltAr": "لقطة من متجر فيوتشر لاب: هيرو وصفحة منتجات",
+    "imageAltEn": "Screenshot of the Future Lab store homepage with a hero and product cards"
+  },
+  {
+    "id": "egw",
+    "repo": "https://github.com/Ahmed-Elhadidy20/EGW",
+    "kickerAr": "موقعي · مباشر",
+    "kickerEn": "My own site · live",
+    "titleAr": "موقع EH للخدمات الرقمية",
+    "titleEn": "EH agency site",
+    "summaryAr": "موقعي الإنجليزي لوكالة خدمات رقمية: هيرو بيشرح الفكرة، ستة أقسام خدمات، وطريق تواصل من أي صفحة.",
+    "summaryEn": "My own English marketing site for a digital services agency: a hero that carries the pitch, six service sections, and a contact route from any page.",
+    "problemAr": "كنت محتاج موقع إنجليزي للخدمات الرقمية اللي بقدمها، منفصل عن المتجر العربي.",
+    "problemEn": "I needed an English site for the digital services I offer, separate from the Arabic store.",
+    "resultAr": "منشور على عنوانه الخاص ومتاح للعامة.",
+    "resultEn": "Live at its own address and public.",
+    "builtAr": [
+      "مبني بـ Angular 17 على مكوّنات",
+      "تخطيط إنجليزي LTR لوكالة خدمات رقمية",
+      "ستة أقسام خدمات على نفس نظام التصميم",
+      "منشور على Cloudflare Pages"
+    ],
+    "builtEn": [
+      "Angular 17, component-based build",
+      "English LTR layout for a digital services agency",
+      "Six service sections sharing one layout system",
+      "Deployed on Cloudflare Pages"
+    ],
+    "stack": [
+      "Angular",
+      "TypeScript"
+    ],
+    "url": "https://egworlawide.pages.dev",
+    "image": "img/projects/egw.jpg",
+    "imageAltAr": "لقطة من موقع EH: صورة هيرو وقائمة خدمات",
+    "imageAltEn": "Screenshot of the EH agency site with a hero image and the service navigation"
+  },
+  {
+    "id": "admin",
+    "repo": "https://github.com/Ahmed-Elhadidy20/eh-admin-dashboard",
+    "kickerAr": "تجربة · مباشر",
+    "kickerEn": "Demo · live",
+    "titleAr": "لوحة تحكم إدارية",
+    "titleEn": "Admin dashboard",
+    "summaryAr": "لوحة إدارة عربية لمشروع صغير: المبيعات والطلبات في نظرة واحدة، مع جداول لإدارة المنتجات والطلبات والعملاء.",
+    "summaryEn": "An Arabic admin panel for a small business: revenue and orders at a glance, with tables to manage products, orders and customers.",
+    "problemAr": "المحلات الصغيرة بتتابع الطلبات والمنتجات والعملاء بين ورق وشات، من غير شاشة واحدة تشوف بيها يومك.",
+    "problemEn": "Small shops track orders, products and customers across paper and chat, with no single view of the day.",
+    "resultAr": "الإيراد والطلبات والمخزون في شاشة واحدة، من غير ما تفتح شيت.",
+    "resultEn": "Revenue, orders and stock in one screen, without opening a spreadsheet.",
+    "builtAr": [
+      "واجهة داكنة RTL مبنية من الصفر بـ Angular",
+      "كروت مؤشرات، رسم بياني خطي، وتوزيع المبيعات حسب القسم",
+      "جدول طلبات بحالات ملوّنة وترتيب",
+      "منشورة كتطبيق ثابت على Cloudflare Pages"
+    ],
+    "builtEn": [
+      "Dark RTL interface built from scratch in Angular",
+      "KPI cards, an area chart and a category breakdown",
+      "Orders table with status chips and sorting",
+      "Shipped as a static app on Cloudflare Pages"
+    ],
+    "stack": [
+      "Angular",
+      "TypeScript",
+      "SCSS",
+      "Charts"
+    ],
+    "url": "https://eh-admin-dashboard.pages.dev",
+    "image": "img/projects/admin.jpg",
+    "imageAltAr": "لقطة من لوحة التحكم الإدارية: كروت إحصائيات ورسم بياني وجدول طلبات",
+    "imageAltEn": "Screenshot of the admin dashboard with stat cards, a revenue chart and an orders table"
+  },
+  {
+    "id": "wp",
+    "kickerAr": "موقعي · مباشر",
+    "kickerEn": "My own site · live",
+    "titleAr": "موقعي على ووردبريس",
+    "titleEn": "WordPress business site",
+    "summaryAr": "موقعي الشخصي على ووردبريس: صفحات بلغتين، قائمة خدمات، أعمال مختارة، وزر واتساب.",
+    "summaryEn": "My own site on WordPress: bilingual pages, a services list, project highlights and a WhatsApp button.",
+    "problemAr": "كنت محتاج موقع أعدله بنفسي من غير كود: خدمات وأعمال وتواصل بالعربي والإنجليزي.",
+    "problemEn": "I needed a site I could update myself without touching code: services, work and contact in Arabic and English.",
+    "resultAr": "شغال على ووردبريس. كل صفحة بتتعدل من لوحة التحكم.",
+    "resultEn": "Live on WordPress. Every page is edited from the dashboard.",
+    "builtAr": [
+      "ووردبريس، والمحتوى بيتدار من لوحة التحكم",
+      "محتوى عربي وإنجليزي بدعم RTL",
+      "صفحات خدمات وأعمال وتواصل",
+      "زر واتساب في الهيدر"
+    ],
+    "builtEn": [
+      "WordPress, content managed from the dashboard",
+      "Arabic and English content with RTL support",
+      "Services, work and contact pages",
+      "WhatsApp contact in the header"
+    ],
+    "stack": [
+      "WordPress",
+      "RTL"
+    ],
+    "url": "https://ahmedalhdidy7.wordpress.com",
+    "image": "img/projects/wp.jpg",
+    "imageAltAr": "لقطة من موقع ووردبريس: هيرو بلغتين وأزرار واتساب",
+    "imageAltEn": "Screenshot of the WordPress site with a bilingual hero and WhatsApp buttons"
+  }
+]

@@ -93,7 +93,7 @@
   margin-top: 8px;
   font-size: 0.98rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .lead {
@@ -198,7 +198,7 @@
   font-family: var(--font-mono);
   font-size: 3rem;
   letter-spacing: 0.1em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .chip {
@@ -272,7 +272,7 @@
 
 .marquee__item::after {
   content: '✳';
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.65;
   font-size: 0.8rem;
 }

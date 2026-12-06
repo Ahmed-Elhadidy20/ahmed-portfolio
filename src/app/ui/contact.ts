@@ -23,6 +23,9 @@ export class ContactComponent {
   protected readonly form = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
+    /** Optional, but a message that says which system and what budget is answerable in one reply. */
+    serviceType: [''],
+    budget: [''],
     message: ['', [Validators.required, Validators.minLength(10)]],
     /** Honeypot: kept out of sight, so only bots fill it in. */
     website: [''],
@@ -48,11 +51,13 @@ export class ContactComponent {
 
     this.state.set('sending');
     try {
-      const { name, email, message, website } = this.form.getRawValue();
+      const { name, email, message, website, serviceType, budget } = this.form.getRawValue();
       await this.contacts.send({
         name,
         email,
         message,
+        serviceType,
+        budget,
         lang: this.i18n.lang(),
         website,
         elapsedMs: Date.now() - this.openedAt,

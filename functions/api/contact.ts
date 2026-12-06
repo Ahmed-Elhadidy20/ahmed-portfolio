@@ -107,6 +107,8 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
   const email = clean(body['email'], 180);
   const message = clean(body['message'], 4000);
   const lang = clean(body['lang'], 5) || 'en';
+  const serviceType = clean(body['serviceType'], 40);
+  const budget = clean(body['budget'], 40);
 
   if (name.length < 2 || message.length < 10 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return json({ ok: false, error: 'invalid fields' }, 400);
@@ -140,9 +142,11 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
       html: `<h2>New message from the portfolio</h2>
 <p><strong>Name:</strong> ${escape(name)}<br>
 <strong>Email:</strong> ${escape(email)}<br>
-<strong>Language:</strong> ${escape(lang)}</p>
+<strong>Language:</strong> ${escape(lang)}<br>
+<strong>Service:</strong> ${escape(serviceType || '-')}<br>
+<strong>Budget:</strong> ${escape(budget || '-')}</p>
 <p style="white-space:pre-wrap">${escape(message)}</p>`,
-      text: `New message from the portfolio\n\nName: ${name}\nEmail: ${email}\nLanguage: ${lang}\n\n${message}`,
+      text: `New message from the portfolio\n\nName: ${name}\nEmail: ${email}\nLanguage: ${lang}\nService: ${serviceType || '-'}\nBudget: ${budget || '-'}\n\n${message}`,
     }),
   });
 

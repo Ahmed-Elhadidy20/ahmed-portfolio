@@ -54,3 +54,7 @@ mshots.mjs
 
 # local dev scripts
 /*.mjs
+
+# Playwright
+test-results/
+playwright-report/
