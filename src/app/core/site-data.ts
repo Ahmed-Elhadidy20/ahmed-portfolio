@@ -126,8 +126,8 @@ export const SERVICES: ServiceItem[] = [
       'Contact form wired to WhatsApp or email',
       'Free deployment on Cloudflare Pages',
     ],
-    waTextAr: 'السلام عليكم أحمد، عايز صفحة هبوط (30$) لمشروعي.',
-    waTextEn: 'Hi Ahmed, I want a landing page ($30) for my project.',
+    waTextAr: 'السلام عليكم أحمد، عايز صفحة هبوط (تبدأ من 30 دولار) لمشروعي.',
+    waTextEn: 'Hi Ahmed, I want a landing page (from $30) for my project.',
   },
   {
     id: 'site',
@@ -148,8 +148,8 @@ export const SERVICES: ServiceItem[] = [
       'Firebase (Firestore + Auth)',
       'Basic SEO setup',
     ],
-    waTextAr: 'السلام عليكم أحمد، عايز موقع كامل (80$) لمشروعي.',
-    waTextEn: 'Hi Ahmed, I want a full website ($80) for my project.',
+    waTextAr: 'السلام عليكم أحمد، عايز موقع كامل (تبدأ من 80 دولار) لمشروعي.',
+    waTextEn: 'Hi Ahmed, I want a full website (from $80) for my project.',
   },
   {
     id: 'video',
@@ -170,7 +170,7 @@ export const SERVICES: ServiceItem[] = [
       'Editing and on-screen captions',
       'MP4 delivered ready to publish',
     ],
-    waTextAr: 'السلام عليكم أحمد، عايز فيديو إعلاني بالذكاء الاصطناعي (تبدأ من 25$).',
+    waTextAr: 'السلام عليكم أحمد، عايز فيديو إعلاني بالذكاء الاصطناعي (تبدأ من 25 دولار).',
     waTextEn: 'Hi Ahmed, I want an AI video ad (from $25).',
   },
   {
@@ -192,8 +192,8 @@ export const SERVICES: ServiceItem[] = [
       'A role for each user',
       'Full Arabic RTL interface',
     ],
-    waTextAr: 'السلام عليكم أحمد، محتاج نظام إدارة أعمال لمشروعي.',
-    waTextEn: 'Hi Ahmed, I need a business management system for my business.',
+    waTextAr: 'السلام عليكم أحمد، محتاج نظام إدارة أعمال لمشروعي (تبدأ من 350 دولار).',
+    waTextEn: 'Hi Ahmed, I need a business management system (from $350).',
   },
   {
     id: 'pos',
@@ -214,8 +214,8 @@ export const SERVICES: ServiceItem[] = [
       'Stock that moves with every sale',
       'A daily sales report',
     ],
-    waTextAr: 'السلام عليكم أحمد، محتاج نظام كاشير لمحلي.',
-    waTextEn: 'Hi Ahmed, I need a POS system for my shop.',
+    waTextAr: 'السلام عليكم أحمد، محتاج نظام كاشير لمحلي (تبدأ من 250 دولار).',
+    waTextEn: 'Hi Ahmed, I need a POS system (from $250).',
   },
   {
     id: 'dashboard',
@@ -236,8 +236,8 @@ export const SERVICES: ServiceItem[] = [
       'Edit the data from the same screen',
       'Works on a phone',
     ],
-    waTextAr: 'السلام عليكم أحمد، محتاج لوحة تحكم إدارية لمشروعي.',
-    waTextEn: 'Hi Ahmed, I need an admin dashboard for my business.',
+    waTextAr: 'السلام عليكم أحمد، محتاج لوحة تحكم إدارية لمشروعي (تبدأ من 150 دولار).',
+    waTextEn: 'Hi Ahmed, I need an admin dashboard (from $150).',
   },
   {
     id: 'ecommerce',
@@ -258,8 +258,8 @@ export const SERVICES: ServiceItem[] = [
       'Orders arrive on WhatsApp or email',
       'Manage the products from a panel',
     ],
-    waTextAr: 'السلام عليكم أحمد، محتاج متجر إلكتروني لمشروعي.',
-    waTextEn: 'Hi Ahmed, I need an online store for my business.',
+    waTextAr: 'السلام عليكم أحمد، محتاج متجر إلكتروني لمشروعي (تبدأ من 200 دولار).',
+    waTextEn: 'Hi Ahmed, I need an online store (from $200).',
   },
 ];
 
