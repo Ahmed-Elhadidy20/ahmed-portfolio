@@ -7,6 +7,7 @@ import { ServicesComponent } from './ui/services';
 import { WorkComponent } from './ui/work';
 import { AboutComponent } from './ui/about';
 import { ContactComponent } from './ui/contact';
+import { TestimonialsComponent } from './ui/testimonials';
 import { FooterComponent } from './ui/footer';
 import { I18nService } from './core/i18n.service';
 
@@ -20,6 +21,7 @@ import { I18nService } from './core/i18n.service';
     WorkComponent,
     AboutComponent,
     ContactComponent,
+    TestimonialsComponent,
     FooterComponent,
   ],
   templateUrl: './app.html',
