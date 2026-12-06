@@ -217,3 +217,13 @@ textarea[aria-invalid='true'] {
     top: calc(var(--header-h) + 20px);
   }
 }
+
+/* Honeypot: off-screen and unreachable, never shown to a person. */
+.hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
