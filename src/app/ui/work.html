@@ -14,19 +14,30 @@
             [attr.href]="'/work/' + project.id"
             [attr.aria-label]="i18n.pick(project.titleAr, project.titleEn)"
           >
-            <picture>
-              <source type="image/webp" [srcset]="webpSrcset(project.image)" [sizes]="sizes" />
+            @if (isSvg(project.image)) {
               <img
                 [src]="project.image"
-                [srcset]="jpgSrcset(project.image)"
-                [sizes]="sizes"
                 [alt]="i18n.pick(project.imageAltAr, project.imageAltEn)"
                 loading="lazy"
                 decoding="async"
                 width="1600"
                 height="1000"
               />
-            </picture>
+            } @else {
+              <picture>
+                <source type="image/webp" [srcset]="webpSrcset(project.image)" [sizes]="sizes" />
+                <img
+                  [src]="project.image"
+                  [srcset]="jpgSrcset(project.image)"
+                  [sizes]="sizes"
+                  [alt]="i18n.pick(project.imageAltAr, project.imageAltEn)"
+                  loading="lazy"
+                  decoding="async"
+                  width="1600"
+                  height="1000"
+                />
+              </picture>
+            }
           </a>
 
           <div class="case__body">
