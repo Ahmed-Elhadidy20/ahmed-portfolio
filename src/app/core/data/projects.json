@@ -133,6 +133,18 @@
         "labelEn": "main categories"
       }
     ],
+    "shots": [
+      {
+        "src": "shots/store-1.jpg",
+        "altAr": "الصفحة الرئيسية للمتجر: الهيرو وعروض اليوم",
+        "altEn": "Store home: the hero and today's deals"
+      },
+      {
+        "src": "shots/store-2.jpg",
+        "altAr": "شبكة المنتجات مع الفلاتر والترتيب",
+        "altEn": "The product grid with filters and sorting"
+      }
+    ],
     "url": "https://futurelab-balqas.pages.dev/",
     "image": "img/projects/store.jpg",
     "imageAltAr": "لقطة من متجر فيوتشر لاب: هيرو وصفحة منتجات",
@@ -177,6 +189,18 @@
         "value": "2,049",
         "labelAr": "سطر كود في المستودع",
         "labelEn": "lines of code in the repo"
+      }
+    ],
+    "shots": [
+      {
+        "src": "shots/egw-1.jpg",
+        "altAr": "الصفحة الرئيسية لموقع EH",
+        "altEn": "The EH site home page"
+      },
+      {
+        "src": "shots/egw-2.jpg",
+        "altAr": "قسم «Who We Are» في الموقع",
+        "altEn": "The site's Who We Are section"
       }
     ],
     "url": "https://egworlawide.pages.dev",
@@ -227,6 +251,13 @@
         "labelEn": "lines of TypeScript"
       }
     ],
+    "shots": [
+      {
+        "src": "shots/admin-1.jpg",
+        "altAr": "لوحة التحكم: كروت المؤشرات والرسم البياني وجدول آخر الطلبات",
+        "altEn": "Dashboard: KPI cards, the revenue chart and the latest orders table"
+      }
+    ],
     "url": "https://eh-admin-dashboard.pages.dev",
     "image": "img/projects/admin.jpg",
     "imageAltAr": "لقطة من لوحة التحكم الإدارية: كروت إحصائيات ورسم بياني وجدول طلبات",
@@ -270,6 +301,18 @@
         "value": "2",
         "labelAr": "لغتين (عربي وإنجليزي)",
         "labelEn": "languages (Arabic and English)"
+      }
+    ],
+    "shots": [
+      {
+        "src": "shots/wp-1.jpg",
+        "altAr": "الصفحة الرئيسية على ووردبريس بالعربي والإنجليزي",
+        "altEn": "The WordPress home page in Arabic and English"
+      },
+      {
+        "src": "shots/wp-2.jpg",
+        "altAr": "صفحة الخدمات على ووردبريس",
+        "altEn": "The WordPress services page"
       }
     ],
     "url": "https://ahmedalhdidy7.wordpress.com",
