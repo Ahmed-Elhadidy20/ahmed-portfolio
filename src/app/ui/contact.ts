@@ -24,7 +24,11 @@ export class ContactComponent {
     name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
     message: ['', [Validators.required, Validators.minLength(10)]],
+    /** Honeypot: kept out of sight, so only bots fill it in. */
+    website: [''],
   });
+
+  private readonly openedAt = Date.now();
 
   protected readonly waHref = computed(() =>
     whatsappLink(
@@ -44,8 +48,15 @@ export class ContactComponent {
 
     this.state.set('sending');
     try {
-      const { name, email, message } = this.form.getRawValue();
-      await this.contacts.send({ name, email, message, lang: this.i18n.lang() });
+      const { name, email, message, website } = this.form.getRawValue();
+      await this.contacts.send({
+        name,
+        email,
+        message,
+        lang: this.i18n.lang(),
+        website,
+        elapsedMs: Date.now() - this.openedAt,
+      });
       this.form.reset();
       this.state.set('success');
     } catch (error) {
