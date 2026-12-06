@@ -52,11 +52,18 @@
 
           <div class="service__foot">
             @if (service.price !== undefined) {
-              <p class="price">
-                <small class="price__from">{{ i18n.pick('تبدأ من', 'From') }}</small>
-                <span class="price__cur">$</span>{{ service.price }}
-                <small>{{ i18n.pick('دولار', 'USD') }}</small>
-              </p>
+              @if (i18n.isAr()) {
+                <p class="price">
+                  <small class="price__from">{{ i18n.t('services.from') }}</small>
+                  {{ service.price }}
+                  <small>{{ i18n.t('services.currency') }}</small>
+                </p>
+              } @else {
+                <p class="price">
+                  <small class="price__from">{{ i18n.t('services.from') }}</small>
+                  <span class="price__cur">$</span>{{ service.price }}
+                </p>
+              }
             } @else {
               <p class="price price--quote">{{ i18n.pick('حسب الطلب', 'On request') }}</p>
             }
