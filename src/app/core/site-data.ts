@@ -1,6 +1,6 @@
 export interface ServiceItem {
-  id: 'landing' | 'site' | 'video';
-  price: number;
+  id: string;
+  price?: number;
   titleAr: string;
   titleEn: string;
   descAr: string;
@@ -172,6 +172,90 @@ export const SERVICES: ServiceItem[] = [
     ],
     waTextAr: 'السلام عليكم أحمد، عايز فيديو إعلاني بالذكاء الاصطناعي (20$).',
     waTextEn: 'Hi Ahmed, I want an AI video ad ($20).',
+  },
+  {
+    id: 'systems',
+    titleAr: 'أنظمة إدارة الأعمال',
+    titleEn: 'Business management systems',
+    descAr: 'نظام واحد يدير شغل المكان اليومي: العملاء، الطلبات، المخزون والأرقام — مبني على أنجولار وقاعدة بيانات Firebase.',
+    descEn: 'One system for the daily running of a business: customers, orders, stock and the numbers, built on Angular and Firebase.',
+    featuresAr: [
+      'شاشات لإدخال البيانات ومتابعتها',
+      'أرقام اليوم وتقارير في نظرة واحدة',
+      'صلاحيات لكل مستخدم',
+      'واجهة عربية RTL كاملة',
+    ],
+    featuresEn: [
+      'Screens to enter and follow the data',
+      "Today's numbers and reports at a glance",
+      'A role for each user',
+      'Full Arabic RTL interface',
+    ],
+    waTextAr: 'السلام عليكم أحمد، محتاج نظام إدارة أعمال لمشروعي.',
+    waTextEn: 'Hi Ahmed, I need a business management system for my business.',
+  },
+  {
+    id: 'pos',
+    titleAr: 'أنظمة كاشير (POS)',
+    titleEn: 'POS systems',
+    descAr: 'كاشير يشتغل على الكمبيوتر أو التابلت: بيع سريع، فاتورة، ومتابعة الأصناف والمبيعات — نفس اللي بنيته وشغّال في نظام الكاشير على الموقع.',
+    descEn: 'A till that runs on a computer or tablet: fast selling, receipts, and stock and sales you can follow. The same build as the live POS system on this site.',
+    featuresAr: [
+      'بيع بالأصناف السريعة والباركود',
+      'فاتورة وطباعة',
+      'متابعة المخزون بعد كل بيع',
+      'تقرير مبيعات اليوم',
+    ],
+    featuresEn: [
+      'Quick-item and barcode selling',
+      'Receipt and printing',
+      'Stock that moves with every sale',
+      'A daily sales report',
+    ],
+    waTextAr: 'السلام عليكم أحمد، محتاج نظام كاشير لمحلي.',
+    waTextEn: 'Hi Ahmed, I need a POS system for my shop.',
+  },
+  {
+    id: 'dashboard',
+    titleAr: 'لوحات تحكم إدارية',
+    titleEn: 'Admin dashboards',
+    descAr: 'لوحة واحدة تجمع أرقام الشغل: الإيراد، الطلبات، المخزون، والرسوم البيانية — بدل ما تفتح خمس شيتات.',
+    descEn: 'One screen that pulls the numbers together: revenue, orders, stock and charts, instead of five spreadsheets.',
+    featuresAr: [
+      'رسوم بيانية للاتجاهات',
+      'جداول بفلترة وبحث',
+      'تعديل البيانات من نفس المكان',
+      'تعمل على الموبايل',
+    ],
+    featuresEn: [
+      'Charts for the trends',
+      'Tables with filter and search',
+      'Edit the data from the same screen',
+      'Works on a phone',
+    ],
+    waTextAr: 'السلام عليكم أحمد، محتاج لوحة تحكم إدارية لمشروعي.',
+    waTextEn: 'Hi Ahmed, I need an admin dashboard for my business.',
+  },
+  {
+    id: 'ecommerce',
+    titleAr: 'متاجر إلكترونية',
+    titleEn: 'E-commerce websites',
+    descAr: 'متجر يعرض المنتجات ويستقبل الطلبات: صفحة منتج، سلة، وإتمام طلب، مع لوحة لإدارة المنتجات.',
+    descEn: 'A store that shows the products and takes orders: product page, cart and checkout, with a panel to manage the products.',
+    featuresAr: [
+      'كتالوج منتجات بالصور',
+      'سلة وإتمام الطلب',
+      'الطلب يوصل على واتساب أو إيميل',
+      'إدارة المنتجات من لوحة تحكم',
+    ],
+    featuresEn: [
+      'A product catalogue with photos',
+      'Cart and checkout',
+      'Orders arrive on WhatsApp or email',
+      'Manage the products from a panel',
+    ],
+    waTextAr: 'السلام عليكم أحمد، محتاج متجر إلكتروني لمشروعي.',
+    waTextEn: 'Hi Ahmed, I need an online store for my business.',
   },
 ];
 
