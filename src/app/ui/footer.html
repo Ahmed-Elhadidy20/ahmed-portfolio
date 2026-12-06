@@ -9,16 +9,16 @@
     </div>
 
     <nav class="foot__links" [attr.aria-label]="i18n.t('nav.footer')">
-      <a href="#services">{{ i18n.t('nav.services') }}</a>
-      <a href="#work">{{ i18n.t('nav.work') }}</a>
-      <a href="#about">{{ i18n.t('nav.about') }}</a>
-      <a href="#contact">{{ i18n.t('nav.contact') }}</a>
+      <a routerLink="/" fragment="services">{{ i18n.t('nav.services') }}</a>
+      <a routerLink="/" fragment="work">{{ i18n.t('nav.work') }}</a>
+      <a routerLink="/" fragment="about">{{ i18n.t('nav.about') }}</a>
+      <a routerLink="/" fragment="contact">{{ i18n.t('nav.contact') }}</a>
     </nav>
 
     <div class="foot__meta">
       <span>© {{ year }} {{ i18n.pick(profile.nameAr, profile.nameEn) }} — {{ i18n.t('footer.rights') }}</span>
       <span class="foot__built">{{ i18n.t('footer.built') }}</span>
-      <a class="top" href="#top">{{ i18n.t('footer.top') }} ↑</a>
+      <a class="top" routerLink="/">{{ i18n.t('footer.top') }} ↑</a>
     </div>
   </div>
 </footer>
