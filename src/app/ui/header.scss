@@ -245,6 +245,36 @@ html[dir='rtl'] .sheet {
   width: 100%;
 }
 
+/* The language row sits with the links: on a phone this is the control a visitor
+   looks for in the menu, not the small pill in the bar. */
+.sheet__lang {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 14px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sheet__lang small {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.sheet__lang svg {
+  color: var(--muted);
+  flex: none;
+}
+
 .sheet__meta {
   display: grid;
   gap: 6px;

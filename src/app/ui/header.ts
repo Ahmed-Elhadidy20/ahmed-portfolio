@@ -69,13 +69,19 @@ export class HeaderComponent {
    * catches up for shareable links.
    *
    * The router resets the scroll position to the top on every navigation, so the
-   * offset is put back once that reset has run: switching language should keep
-   * the reader where they were, not throw them back to the hero.
+   * language switch asks for the section the reader is on instead: the target
+   * carries that section's `#id`, which the router's anchor scrolling resolves
+   * with the same offset the nav links get. A page without sections (a project
+   * page) falls back to keeping the pixel offset.
    */
   protected switchLang(): void {
     const next: Lang = this.i18n.lang() === 'ar' ? 'en' : 'ar';
-    const rest = this.router.url.replace(/^\/(ar|en)(?=[/?#]|$)/, '');
-    const target = `/${next}${rest === '/' ? '' : rest}`;
+    // Path and query stay; the fragment is recomputed from where the reader is.
+    const rest = this.router.url.replace(/^\/(ar|en)(?=[/?#]|$)/, '').split('#')[0];
+    const section = this.visibleSection();
+    // The hero is the top of the page: no fragment, so the URL stays clean.
+    const fragment = section && section !== 'top' ? section : null;
+    const target = `/${next}${rest === '/' ? '' : rest}${fragment ? `#${fragment}` : ''}`;
     const y = typeof window === 'undefined' ? 0 : window.scrollY;
 
     this.i18n.set(next);
@@ -84,7 +90,8 @@ export class HeaderComponent {
       .navigateByUrl(target)
       .catch(() => false)
       .finally(() => {
-        if (typeof window === 'undefined') return;
+        if (fragment || typeof window === 'undefined') return;
+        // No section to aim at: keep the reader at the same offset instead.
         const restore = () => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
         // Two frames: the router's own scroll reset runs on the frame after NavigationEnd.
         requestAnimationFrame(() => {
@@ -92,6 +99,17 @@ export class HeaderComponent {
           requestAnimationFrame(restore);
         });
       });
+  }
+
+  /** The section the reader is looking at, or null on a page without sections. */
+  private visibleSection(): string | null {
+    if (typeof document === 'undefined') return null;
+    const line = window.scrollY + 120; // just under the sticky header
+    let current: string | null = null;
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>('main section[id]'))) {
+      if (el.getBoundingClientRect().top + window.scrollY <= line) current = el.id;
+    }
+    return current;
   }
 
   protected toggleMenu(): void {
