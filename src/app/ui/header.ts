@@ -55,23 +55,43 @@ export class HeaderComponent {
   }
 
   /**
-   * Switches language by navigating to the other language URL, same page.
+   * Switches language: the page flips first, then the URL follows to the other
+   * language prefix, same page.
+   *
+   * The prefix pattern only accepted a `/` or the end of the URL after the
+   * language. A nav link leaves a fragment in the URL (`/en#contact`), so nothing
+   * was stripped, the toggle navigated to `/ar/en#contact`, the wildcard route
+   * swallowed that back to `/#contact`, and the language never changed: the click
+   * looked dead. The lookahead now also accepts `?` and `#`.
+   *
+   * The language is set before the navigation as well, so the click always flips
+   * the page even if the navigation itself is ignored or cancelled; the URL then
+   * catches up for shareable links.
+   *
    * The router resets the scroll position to the top on every navigation, so the
    * offset is put back once that reset has run: switching language should keep
    * the reader where they were, not throw them back to the hero.
    */
-  protected async switchLang(): Promise<void> {
+  protected switchLang(): void {
     const next: Lang = this.i18n.lang() === 'ar' ? 'en' : 'ar';
-    const rest = this.router.url.replace(/^\/(ar|en)(?=\/|$)/, '');
+    const rest = this.router.url.replace(/^\/(ar|en)(?=[/?#]|$)/, '');
+    const target = `/${next}${rest === '/' ? '' : rest}`;
     const y = typeof window === 'undefined' ? 0 : window.scrollY;
-    await this.router.navigateByUrl(`/${next}${rest === '/' ? '' : rest}`);
-    if (typeof window === 'undefined') return;
-    const restore = () => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
-    // Two frames: the router's own scroll reset runs on the frame after NavigationEnd.
-    requestAnimationFrame(() => {
-      restore();
-      requestAnimationFrame(restore);
-    });
+
+    this.i18n.set(next);
+
+    this.router
+      .navigateByUrl(target)
+      .catch(() => false)
+      .finally(() => {
+        if (typeof window === 'undefined') return;
+        const restore = () => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+        // Two frames: the router's own scroll reset runs on the frame after NavigationEnd.
+        requestAnimationFrame(() => {
+          restore();
+          requestAnimationFrame(restore);
+        });
+      });
   }
 
   protected toggleMenu(): void {

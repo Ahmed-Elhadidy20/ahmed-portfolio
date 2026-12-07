@@ -54,7 +54,8 @@ export class App {
   }
 
   private setCanonical(lang: Lang): void {
-    const path = this.router.url.replace(/^\/(ar|en)(?=\/|$)/, '').split('?')[0].split('#')[0];
+    // `/`, `?` or `#` can follow the prefix; a nav link leaves a fragment there.
+    const path = this.router.url.replace(/^\/(ar|en)(?=[/?#]|$)/, '').split('?')[0].split('#')[0];
     const url = `${SITE}/${lang}${path === '/' ? '' : path}`;
     let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) {
