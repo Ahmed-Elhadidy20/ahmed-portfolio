@@ -54,7 +54,7 @@
       "Angular",
       "TypeScript"
     ],
-    "url": "https://eh-pos.pages.dev",
+    "url": "https://eh-pos-system.pages.dev",
     "image": "img/projects/pos.jpg",
     "imageAltAr": "لقطة من شاشة الكاشير: شبكة منتجات وسلة على الجانب",
     "imageAltEn": "Screenshot of the point-of-sale screen with a product grid and a cart panel"
@@ -84,7 +84,7 @@
       "TypeScript",
       "RTL"
     ],
-    "url": "https://eh-clinic.pages.dev",
+    "url": "https://eh-clinic-system.pages.dev",
     "image": "img/projects/clinic.jpg",
     "imageAltAr": "لقطة من نظام العيادة: مواعيد اليوم ورسم بياني وجدول",
     "imageAltEn": "Screenshot of the clinic system with today's appointments, a chart and a table"
