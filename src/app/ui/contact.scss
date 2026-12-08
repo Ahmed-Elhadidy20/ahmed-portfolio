@@ -4,12 +4,12 @@
   align-items: start;
 }
 
-.contact__copy {
+.contact__intro {
   display: grid;
   gap: 14px;
 }
 
-.contact__copy .section-title {
+.contact__intro .section-title {
   margin-top: 2px;
 }
 
@@ -21,11 +21,9 @@
 .channels {
   display: grid;
   gap: 10px;
-  margin-top: 8px;
 }
 
-.channels a,
-.channels__static {
+.channels a {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -78,9 +76,33 @@
   font-size: 0.9rem;
 }
 
-.contact__wa {
-  justify-self: start;
-  margin-top: 6px;
+/* The location is information, not a link: no card box, no button look. */
+.channels__static {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding-inline: 4px;
+  color: var(--muted);
+}
+
+.channels__static .channels__icon {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+}
+
+.channels__static .channels__body small {
+  font-size: 0.75rem;
+}
+
+.channels__static .channels__body strong {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .panel {
@@ -186,6 +208,27 @@ textarea[aria-invalid='true'] {
   text-align: center;
 }
 
+/* Answer time, right under the send button. */
+.reply-time {
+  margin-top: 2px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  text-align: center;
+}
+
+/* Optional-field marker next to a label. */
+.opt {
+  margin-inline-start: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .done {
   display: grid;
   justify-items: center;
@@ -212,9 +255,20 @@ textarea[aria-invalid='true'] {
 @media (min-width: 900px) {
   .contact {
     grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'intro panel'
+      'channels panel';
+    row-gap: 22px;
     align-items: start;
   }
+  .contact__intro {
+    grid-area: intro;
+  }
+  .contact__channels {
+    grid-area: channels;
+  }
   .panel {
+    grid-area: panel;
     position: sticky;
     top: calc(var(--header-h) + 20px);
   }

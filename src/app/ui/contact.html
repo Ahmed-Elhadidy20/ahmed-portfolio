@@ -1,10 +1,123 @@
 <section class="section" id="contact">
   <div class="container contact">
-    <div class="contact__copy" appReveal>
+    <div class="contact__intro" appReveal>
       <span class="eyebrow"><b>{{ i18n.t('contact.index') }}</b>{{ i18n.t('contact.label') }}</span>
       <h2 class="section-title">{{ i18n.t('contact.title') }}</h2>
       <p class="lead">{{ i18n.t('contact.lead') }}</p>
+    </div>
 
+    <div class="panel card" appReveal>
+      @if (state() === 'success') {
+        <div class="done" role="status">
+          <span class="done__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12.5 9 17.5 20 6.5" />
+            </svg>
+          </span>
+          <p class="done__title">{{ i18n.t('form.success') }}</p>
+          <button type="button" class="btn btn--ghost btn--sm" (click)="startOver()">
+            {{ i18n.t('form.retry') }}
+          </button>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="field">
+            <label for="name">{{ i18n.t('form.name') }}</label>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              [placeholder]="i18n.t('form.namePh')"
+              autocomplete="name"
+              [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+            />
+            @if (form.controls.name.touched && form.controls.name.invalid) {
+              <small class="err">{{ i18n.t('form.errName') }}</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="email">{{ i18n.t('form.email') }}</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              [placeholder]="i18n.t('form.emailPh')"
+              autocomplete="email"
+              dir="ltr"
+              [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+            />
+            @if (form.controls.email.touched && form.controls.email.invalid) {
+              <small class="err">{{ i18n.t('form.errEmail') }}</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="serviceType">{{ i18n.t('form.service') }}<span class="opt">{{ i18n.t('form.optional') }}</span></label>
+            <select id="serviceType" formControlName="serviceType">
+              <option value="">{{ i18n.t('form.service.choose') }}</option>
+              <option value="pos">{{ i18n.t('form.service.pos') }}</option>
+              <option value="clinic">{{ i18n.t('form.service.clinic') }}</option>
+              <option value="site">{{ i18n.t('form.service.site') }}</option>
+              <option value="other">{{ i18n.t('form.service.other') }}</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="budget">{{ i18n.t('form.budget') }}<span class="opt">{{ i18n.t('form.optional') }}</span></label>
+            <select id="budget" formControlName="budget">
+              <option value="">{{ i18n.t('form.budget.choose') }}</option>
+              <option value="lt5k">{{ i18n.t('form.budget.low') }}</option>
+              <option value="5to10k">{{ i18n.t('form.budget.mid') }}</option>
+              <option value="10to20k">{{ i18n.t('form.budget.high') }}</option>
+              <option value="gt20k">{{ i18n.t('form.budget.top') }}</option>
+              <option value="unsure">{{ i18n.t('form.budget.unsure') }}</option>
+            </select>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="hp_note">Leave this field empty</label>
+            <input id="hp_note" type="text" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </div>
+
+          <div class="field">
+            <label for="message">{{ i18n.t('form.message') }}</label>
+            <textarea
+              id="message"
+              rows="4"
+              formControlName="message"
+              [placeholder]="i18n.t('form.messagePh')"
+              [attr.aria-invalid]="form.controls.message.touched && form.controls.message.invalid"
+            ></textarea>
+            @if (form.controls.message.touched && form.controls.message.invalid) {
+              <small class="err">{{ i18n.t('form.errMessage') }}</small>
+            }
+          </div>
+
+          @if (state() === 'error') {
+            <p class="alert" role="alert">
+              {{ i18n.t('form.error') }}
+              <a [href]="waHref()" target="_blank" rel="noopener">{{ i18n.t('nav.cta') }}</a>
+            </p>
+          }
+
+          <button class="btn btn--primary submit" type="submit" [disabled]="state() === 'sending'">
+            @if (state() === 'sending') {
+              <span class="spinner" aria-hidden="true"></span>
+              {{ i18n.t('form.sending') }}
+            } @else {
+              {{ i18n.t('form.submit') }}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12h15M13 6l6 6-6 6" />
+              </svg>
+            }
+          </button>
+          <p class="reply-time">{{ i18n.t('form.replyTime') }}</p>
+          <p class="privacy">{{ i18n.t('form.privacy') }}</p>
+        </form>
+      }
+    </div>
+    <div class="contact__channels" appReveal>
       <ul class="channels">
         <li>
           <a [href]="waHref()" target="_blank" rel="noopener">
@@ -92,121 +205,6 @@
           </span>
         </li>
       </ul>
-
-      <a class="btn btn--primary contact__wa" [href]="waHref()" target="_blank" rel="noopener">
-        {{ i18n.t('contact.waCta') }}
-      </a>
-    </div>
-
-    <div class="panel card" appReveal>
-      @if (state() === 'success') {
-        <div class="done" role="status">
-          <span class="done__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 12.5 9 17.5 20 6.5" />
-            </svg>
-          </span>
-          <p class="done__title">{{ i18n.t('form.success') }}</p>
-          <button type="button" class="btn btn--ghost btn--sm" (click)="startOver()">
-            {{ i18n.t('form.retry') }}
-          </button>
-        </div>
-      } @else {
-        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-          <div class="field">
-            <label for="name">{{ i18n.t('form.name') }}</label>
-            <input
-              id="name"
-              type="text"
-              formControlName="name"
-              [placeholder]="i18n.t('form.namePh')"
-              autocomplete="name"
-              [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
-            />
-            @if (form.controls.name.touched && form.controls.name.invalid) {
-              <small class="err">{{ i18n.t('form.errName') }}</small>
-            }
-          </div>
-
-          <div class="field">
-            <label for="email">{{ i18n.t('form.email') }}</label>
-            <input
-              id="email"
-              type="email"
-              formControlName="email"
-              [placeholder]="i18n.t('form.emailPh')"
-              autocomplete="email"
-              dir="ltr"
-              [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
-            />
-            @if (form.controls.email.touched && form.controls.email.invalid) {
-              <small class="err">{{ i18n.t('form.errEmail') }}</small>
-            }
-          </div>
-
-          <div class="field">
-            <label for="serviceType">{{ i18n.t('form.service') }}</label>
-            <select id="serviceType" formControlName="serviceType">
-              <option value="">{{ i18n.t('form.service.choose') }}</option>
-              <option value="pos">{{ i18n.t('form.service.pos') }}</option>
-              <option value="clinic">{{ i18n.t('form.service.clinic') }}</option>
-              <option value="site">{{ i18n.t('form.service.site') }}</option>
-              <option value="other">{{ i18n.t('form.service.other') }}</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="budget">{{ i18n.t('form.budget') }}</label>
-            <select id="budget" formControlName="budget">
-              <option value="">{{ i18n.t('form.budget.choose') }}</option>
-              <option value="lt5k">{{ i18n.t('form.budget.low') }}</option>
-              <option value="5to10k">{{ i18n.t('form.budget.mid') }}</option>
-              <option value="10to20k">{{ i18n.t('form.budget.high') }}</option>
-              <option value="gt20k">{{ i18n.t('form.budget.top') }}</option>
-              <option value="unsure">{{ i18n.t('form.budget.unsure') }}</option>
-            </select>
-          </div>
-
-          <div class="hp" aria-hidden="true">
-            <label for="hp_note">Leave this field empty</label>
-            <input id="hp_note" type="text" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          </div>
-
-          <div class="field">
-            <label for="message">{{ i18n.t('form.message') }}</label>
-            <textarea
-              id="message"
-              rows="4"
-              formControlName="message"
-              [placeholder]="i18n.t('form.messagePh')"
-              [attr.aria-invalid]="form.controls.message.touched && form.controls.message.invalid"
-            ></textarea>
-            @if (form.controls.message.touched && form.controls.message.invalid) {
-              <small class="err">{{ i18n.t('form.errMessage') }}</small>
-            }
-          </div>
-
-          @if (state() === 'error') {
-            <p class="alert" role="alert">
-              {{ i18n.t('form.error') }}
-              <a [href]="waHref()" target="_blank" rel="noopener">{{ i18n.t('nav.cta') }}</a>
-            </p>
-          }
-
-          <button class="btn btn--primary submit" type="submit" [disabled]="state() === 'sending'">
-            @if (state() === 'sending') {
-              <span class="spinner" aria-hidden="true"></span>
-              {{ i18n.t('form.sending') }}
-            } @else {
-              {{ i18n.t('form.submit') }}
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 12h15M13 6l6 6-6 6" />
-              </svg>
-            }
-          </button>
-          <p class="privacy">{{ i18n.t('form.privacy') }}</p>
-        </form>
-      }
     </div>
   </div>
 </section>
