@@ -31,14 +31,19 @@
     ],
     "metrics": [
       {
-        "value": "15",
-        "labelAr": "شاشة ونظام فرعي",
-        "labelEn": "screens and sub-systems"
+        "value": "13",
+        "labelAr": "شاشة في النظام",
+        "labelEn": "screens in the system"
       },
       {
-        "value": "8",
+        "value": "12",
         "labelAr": "مجموعة بيانات في Firestore",
         "labelEn": "Firestore collections"
+      },
+      {
+        "value": "4",
+        "labelAr": "أدوار مستخدمين جاهزة",
+        "labelEn": "built-in user roles"
       }
     ],
     "url": "https://eh-clinic-system.pages.dev",
@@ -95,14 +100,19 @@
     ],
     "metrics": [
       {
-        "value": "16",
-        "labelAr": "شاشة ونظام فرعي",
-        "labelEn": "screens and sub-systems"
+        "value": "14",
+        "labelAr": "شاشة في النظام",
+        "labelEn": "screens in the system"
       },
       {
-        "value": "12",
-        "labelAr": "مجموعة بيانات في Firestore",
-        "labelEn": "Firestore collections"
+        "value": "4",
+        "labelAr": "أدوار مستخدمين جاهزة",
+        "labelEn": "built-in user roles"
+      },
+      {
+        "value": "19",
+        "labelAr": "صلاحية في نظام الأدوار",
+        "labelEn": "permission keys in the roles system"
       }
     ],
     "url": "https://eh-pos-system.pages.dev",
@@ -131,8 +141,8 @@
   {
     "id": "store",
     "repo": "https://github.com/Ahmed-Elhadidy20/future-lab-store",
-    "kickerAr": "متجري · مباشر",
-    "kickerEn": "My own store · live",
+    "kickerAr": "ديمو · قريبًا",
+    "kickerEn": "Demo · coming soon",
     "titleAr": "متجر فيوتشر لاب",
     "titleEn": "Future Lab store",
     "summaryAr": "متجري الإلكتروني: كتالوج وأقسام، سلة جانبية، وطلب بيوصل على واتساب برسالة جاهزة.",
@@ -159,14 +169,14 @@
     ],
     "metrics": [
       {
-        "value": "11",
-        "labelAr": "منتج في الكتالوج",
-        "labelEn": "products in the catalogue"
+        "value": "24",
+        "labelAr": "منتج ظاهر في الكتالوج",
+        "labelEn": "products shown in the catalogue"
       },
       {
         "value": "6",
-        "labelAr": "أقسام رئيسية",
-        "labelEn": "main categories"
+        "labelAr": "أقسام في المتجر",
+        "labelEn": "store categories"
       }
     ],
     "shots": [

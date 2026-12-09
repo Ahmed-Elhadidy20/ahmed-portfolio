@@ -1,3 +1,34 @@
+## 2026-12-09 - Arabic first, project numbers, honest store label, GitHub links on cards
+
+### Changed
+
+- **Arabic opens first.** The default language is now Arabic: `I18nService` starts on
+  `ar` when the visitor has no stored choice, the bare root redirects to `/ar`, and
+  `index.html` ships Arabic `lang`/`dir`, title, description, Open Graph and Twitter
+  text, with the canonical and `x-default` pointing at `/ar`. English stays one click
+  away at `/en` and keeps its own hreflang entry.
+  Files: `src/app/core/i18n.service.ts`, `src/app/app.routes.ts`, `src/index.html`.
+- **New "In numbers" section (`#numbers`)** between the work and the services, in place
+  of the client-quotes slot: one card per project with the numbers counted in its own
+  code and two of its real features. No invented marketing figures.
+  Files: `src/app/ui/numbers.ts` (new), `src/app/ui/home.ts`, `src/app/core/i18n.ts`,
+  `src/app/core/data/projects.json`.
+- **Project numbers corrected against the code**: clinic 13 screens / 12 Firestore
+  collections / 4 built-in roles (was 15 screens and 8 collections), POS 14 screens /
+  4 roles / 19 permission keys, store 24 visible products / 6 categories.
+  File: `src/app/core/data/projects.json`.
+- **The store is labelled as a demo**: kicker is now "ديمو · قريبًا" / "Demo · coming
+  soon" instead of "متجري · مباشر", since it does not take real orders yet. The result
+  line already said the product data is still being loaded.
+  File: `src/app/core/data/projects.json`.
+- **A GitHub link on every case card** that has a real repository, next to the live
+  link, so the code is one click away from the home page as well as from the project
+  page. The WordPress site has no repo and keeps none.
+  Files: `src/app/ui/work.html`, `src/app/core/i18n.ts`.
+- **Section numbers** renumbered for the new section: work 01, numbers 02, services 03,
+  about 04, contact 05, client words 06.
+  File: `src/app/core/i18n.ts`.
+
 ## 2026-12-06 - Phase 3: routes, language URLs, content files, fonts, images, a11y test
 
 ### Changed

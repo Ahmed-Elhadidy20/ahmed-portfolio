@@ -5,15 +5,12 @@ const detail = () => import('./ui/project-detail').then((m) => m.ProjectDetailCo
 
 /**
  * One page per language, so `/ar` and `/en` are real URLs that can be shared,
- * linked from a CV, and declared with hreflang. The bare paths keep working for
- * every link already out there.
+ * linked from a CV, and declared with hreflang. Arabic is the default now: the
+ * people this portfolio is for read Arabic first, and English is one click away.
+ * The bare paths keep working for every link already out there.
  */
 export const routes: Routes = [
-  {
-    path: '',
-    component: HomeComponent,
-    title: 'Ahmed Elhadidy — Front-end Developer (Angular)',
-  },
+  { path: '', pathMatch: 'full', redirectTo: 'ar' },
   { path: 'work/:id', loadComponent: detail, title: 'Project — Ahmed Elhadidy' },
   {
     path: 'ar',

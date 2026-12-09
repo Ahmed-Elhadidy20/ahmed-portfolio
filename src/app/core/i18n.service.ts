@@ -53,6 +53,6 @@ export class I18nService {
     } catch {
       /* ignore */
     }
-    return 'en';
+    return 'ar';
   }
 }
