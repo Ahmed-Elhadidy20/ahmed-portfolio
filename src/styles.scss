@@ -124,9 +124,25 @@ ul {
   list-style: none;
 }
 
-::selection {
-  background: var(--accent);
-  color: #0a0a0b;
+/*
+ * Text selection is off across the site, at Ahmed's request: dragging over the page
+ * was selecting words by accident. Form fields and anything editable opt back in
+ * below, because a login or a contact form that cannot be typed into is broken.
+ */
+html,
+body,
+* {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable],
+[contenteditable] * {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 :focus-visible {

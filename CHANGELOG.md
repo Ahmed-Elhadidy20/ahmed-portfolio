@@ -1,3 +1,18 @@
+## 2026-12-09 - Text selection off site-wide, copy buttons for the demo login
+
+### Changed
+
+- **Selection is disabled** on `html`, `body` and every element (`user-select: none` plus the
+  `-webkit-` prefix), at Ahmed's request: dragging over the page kept selecting words.
+  The old `::selection` colour rule is gone. Form fields opt back in (`input`, `textarea`,
+  `select`, `[contenteditable]`) so the contact form and every login still take typing.
+  File: `src/styles.scss`.
+- **Copy buttons on the demo login**: the email and the password each get a small "نسخ /
+  Copy" button that copies the exact value and says "تم النسخ / Copied" for a moment, with a
+  `textarea` + `execCommand` fallback where the clipboard API is unavailable. This replaces
+  selecting the text by hand.
+  Files: `src/app/ui/project-detail.ts`, `src/app/core/i18n.ts`.
+
 ## 2026-12-09 - Demo videos for the store and the admin dashboard, POS starts on the dashboard
 
 ### Changed

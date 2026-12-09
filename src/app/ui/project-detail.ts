@@ -61,8 +61,20 @@ import { RevealDirective } from '../core/reveal.directive';
             <div class="demo" appReveal>
               <p class="demo__title">{{ i18n.t('work.demoTitle') }}</p>
               <dl class="demo__rows">
-                <div><dt>{{ i18n.pick('البريد', 'Email') }}</dt><dd dir="ltr">{{ p.demo.email }}</dd></div>
-                <div><dt>{{ i18n.pick('كلمة المرور', 'Password') }}</dt><dd dir="ltr">{{ p.demo.password }}</dd></div>
+                <div>
+                  <dt>{{ i18n.pick('البريد', 'Email') }}</dt>
+                  <dd dir="ltr">{{ p.demo.email }}</dd>
+                  <button type="button" class="copy" (click)="copy(p.demo.email, 'email')">
+                    {{ copied() === 'email' ? i18n.t('work.copied') : i18n.t('work.copy') }}
+                  </button>
+                </div>
+                <div>
+                  <dt>{{ i18n.pick('كلمة المرور', 'Password') }}</dt>
+                  <dd dir="ltr">{{ p.demo.password }}</dd>
+                  <button type="button" class="copy" (click)="copy(p.demo.password, 'password')">
+                    {{ copied() === 'password' ? i18n.t('work.copied') : i18n.t('work.copy') }}
+                  </button>
+                </div>
               </dl>
               <p class="demo__note">{{ i18n.pick(p.demo.noteAr ?? '', p.demo.noteEn ?? '') || i18n.t('work.demoNote') }}</p>
             </div>
@@ -290,6 +302,22 @@ import { RevealDirective } from '../core/reveal.directive';
         font-family: var(--font-mono);
         font-size: 0.9375rem;
       }
+      /* Selection is off site-wide, so the demo login gets a button instead. */
+      .copy {
+        margin-inline-start: auto;
+        padding: 0.15rem 0.6rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.8125rem;
+        cursor: pointer;
+      }
+      .copy:hover {
+        color: var(--text);
+        border-color: var(--accent);
+      }
       .demo__note {
         margin-block-start: 0.7rem;
         font-size: 0.875rem;
@@ -372,6 +400,40 @@ import { RevealDirective } from '../core/reveal.directive';
   ],
 })
 export class ProjectDetailComponent implements OnInit {
+  /** Which demo field was just copied, so the button can say "Copied". */
+  protected readonly copied = signal<'email' | 'password' | null>(null);
+
+  /** Copy without a selection: text selection is disabled across the site. */
+  protected copy(value: string, field: 'email' | 'password'): void {
+    const done = () => {
+      this.copied.set(field);
+      setTimeout(() => {
+        if (this.copied() === field) this.copied.set(null);
+      }, 1800);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(value).then(done, () => this.copyFallback(value, done));
+    } else {
+      this.copyFallback(value, done);
+    }
+  }
+
+  /** Older browsers and non-secure contexts have no clipboard API. */
+  private copyFallback(value: string, done: () => void): void {
+    const box = this.doc.createElement('textarea');
+    box.value = value;
+    box.setAttribute('readonly', '');
+    box.style.position = 'fixed';
+    box.style.opacity = '0';
+    this.doc.body.appendChild(box);
+    box.select();
+    try {
+      this.doc.execCommand('copy');
+      done();
+    } finally {
+      box.remove();
+    }
+  }
   protected readonly i18n = inject(I18nService);
   private readonly store = inject(ProjectsService);
   private readonly route = inject(ActivatedRoute);
