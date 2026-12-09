@@ -1,3 +1,15 @@
+## 2026-12-09 - Demo videos for the store and the admin dashboard, POS starts on the dashboard
+
+### Changed
+
+- **`video/store-demo.mp4`** (53 s): the Future Lab store - hero, the camera bundles, the
+  product grid with prices, and the services strip. **`video/admin-demo.mp4`** (55 s):
+  the admin dashboard - overview KPIs and charts, orders, products, customers, settings.
+  Posters for both.
+- **`pos-demo.mp4` starts on the dashboard**: the first 7 seconds (the login screen) were
+  cut, so the video opens on the KPIs and the 7-day sales chart.
+  File: `public/video/*`, `src/app/core/data/projects.json`.
+
 ## 2026-12-09 - A one-minute demo video on the clinic and POS project pages
 
 ### Added

@@ -198,7 +198,9 @@
     "url": "https://futurelab-balqas.pages.dev/",
     "image": "img/projects/store.jpg",
     "imageAltAr": "لقطة من متجر فيوتشر لاب: هيرو وصفحة منتجات",
-    "imageAltEn": "Screenshot of the Future Lab store homepage with a hero and product cards"
+    "imageAltEn": "Screenshot of the Future Lab store homepage with a hero and product cards",
+    "video": "video/store-demo.mp4",
+    "poster": "video/store-demo.jpg"
   },
   {
     "id": "egw",
@@ -311,7 +313,9 @@
     "url": "https://eh-admin-dashboard.pages.dev",
     "image": "img/projects/admin.jpg",
     "imageAltAr": "لقطة من لوحة التحكم الإدارية: كروت إحصائيات ورسم بياني وجدول طلبات",
-    "imageAltEn": "Screenshot of the admin dashboard with stat cards, a revenue chart and an orders table"
+    "imageAltEn": "Screenshot of the admin dashboard with stat cards, a revenue chart and an orders table",
+    "video": "video/admin-demo.mp4",
+    "poster": "video/admin-demo.jpg"
   },
   {
     "id": "wp",
