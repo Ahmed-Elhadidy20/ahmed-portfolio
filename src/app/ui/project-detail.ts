@@ -65,14 +65,14 @@ import { RevealDirective } from '../core/reveal.directive';
                   <dt>{{ i18n.pick('البريد', 'Email') }}</dt>
                   <dd dir="ltr">{{ p.demo.email }}</dd>
                   <button type="button" class="copy" (click)="copy(p.demo.email, 'email')">
-                    {{ copied() === 'email' ? i18n.t('work.copied') : i18n.t('work.copy') }}
+                    {{ label('email') }}
                   </button>
                 </div>
                 <div>
                   <dt>{{ i18n.pick('كلمة المرور', 'Password') }}</dt>
                   <dd dir="ltr">{{ p.demo.password }}</dd>
                   <button type="button" class="copy" (click)="copy(p.demo.password, 'password')">
-                    {{ copied() === 'password' ? i18n.t('work.copied') : i18n.t('work.copy') }}
+                    {{ label('password') }}
                   </button>
                 </div>
               </dl>
@@ -304,7 +304,7 @@ import { RevealDirective } from '../core/reveal.directive';
       }
       /* Selection is off site-wide, so the demo login gets a button instead. */
       .copy {
-        margin-inline-start: auto;
+        margin-inline-start: 0.15rem;
         padding: 0.15rem 0.6rem;
         border: 1px solid var(--line-strong);
         border-radius: 999px;
@@ -402,24 +402,66 @@ import { RevealDirective } from '../core/reveal.directive';
 export class ProjectDetailComponent implements OnInit {
   /** Which demo field was just copied, so the button can say "Copied". */
   protected readonly copied = signal<'email' | 'password' | null>(null);
+  /** Which field failed both ways, so the button can say "press and hold". */
+  protected readonly copyFailed = signal<'email' | 'password' | null>(null);
 
-  /** Copy without a selection: text selection is disabled across the site. */
+  /**
+   * Copy without a selection: text selection is disabled across the site.
+   *
+   * The clipboard API can sit unresolved for as long as a permission prompt is
+   * open, so it gets half a second and no more; after that the textarea fallback
+   * runs. Either path that works says "Copied"; if both fail the button says
+   * "press and hold to copy" rather than staying silent.
+   */
   protected copy(value: string, field: 'email' | 'password'): void {
-    const done = () => {
-      this.copied.set(field);
-      setTimeout(() => {
-        if (this.copied() === field) this.copied.set(null);
-      }, 1800);
-    };
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(value).then(done, () => this.copyFallback(value, done));
-    } else {
-      this.copyFallback(value, done);
+    this.copyFailed.set(null);
+    const ok = () => this.flash(this.copied, field);
+    const failed = () => this.flash(this.copyFailed, field);
+    const fallback = () => (this.copyFallback(value) ? ok() : failed());
+
+    if (!navigator.clipboard?.writeText) {
+      fallback();
+      return;
     }
+
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      fallback();
+    }, 500);
+
+    navigator.clipboard.writeText(value).then(
+      () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        ok();
+      },
+      () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        fallback();
+      },
+    );
+  }
+
+  protected label(field: 'email' | 'password'): string {
+    if (this.copied() === field) return this.i18n.t('work.copied');
+    if (this.copyFailed() === field) return this.i18n.t('work.copyFailed');
+    return this.i18n.t('work.copy');
+  }
+
+  private flash(target: typeof this.copied, field: 'email' | 'password'): void {
+    target.set(field);
+    setTimeout(() => {
+      if (target() === field) target.set(null);
+    }, 1800);
   }
 
   /** Older browsers and non-secure contexts have no clipboard API. */
-  private copyFallback(value: string, done: () => void): void {
+  private copyFallback(value: string): boolean {
     const box = this.doc.createElement('textarea');
     box.value = value;
     box.setAttribute('readonly', '');
@@ -427,12 +469,15 @@ export class ProjectDetailComponent implements OnInit {
     box.style.opacity = '0';
     this.doc.body.appendChild(box);
     box.select();
+    let copied = false;
     try {
-      this.doc.execCommand('copy');
-      done();
+      copied = this.doc.execCommand('copy');
+    } catch {
+      copied = false;
     } finally {
       box.remove();
     }
+    return copied;
   }
   protected readonly i18n = inject(I18nService);
   private readonly store = inject(ProjectsService);

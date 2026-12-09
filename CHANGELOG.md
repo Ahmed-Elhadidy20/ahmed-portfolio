@@ -1,3 +1,14 @@
+## 2026-12-09 - Copy button: half-second clipboard budget, fallback, failure text, next to the value
+
+### Changed
+
+- The copy button no longer waits on a clipboard promise that may never resolve: the
+  Clipboard API gets 500 ms, then the `textarea` + `execCommand` fallback runs. Whichever
+  path works shows "تم النسخ / Copied"; if both fail the button says
+  "اضغط مطول وانسخ / Press and hold to copy" instead of staying silent.
+- The button sits right after the value it copies instead of at the far edge of the box.
+  Files: `src/app/ui/project-detail.ts`, `src/app/core/i18n.ts`.
+
 ## 2026-12-09 - Text selection off site-wide, copy buttons for the demo login
 
 ### Changed
