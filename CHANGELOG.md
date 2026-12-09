@@ -1,3 +1,16 @@
+## 2026-12-09 - A one-minute demo video on the clinic and POS project pages
+
+### Added
+
+- **`video/` in `public/`**: `clinic-demo.mp4` and `pos-demo.mp4`, 60 seconds each, recorded
+  from the live demos (login, dashboard, the working screens), plus a poster frame for
+  each. H.264, 1280x720, 12 fps, about 300-420 KB per video.
+- **The project page plays it** under the demo login box, with the poster, native controls
+  and `preload="metadata"` so the page still loads fast. Copy is "فيديو من النظام" /
+  "Video from the app", noted as an unedited screen recording.
+  Files: `src/app/ui/project-detail.ts`, `src/app/core/i18n.ts`,
+  `src/app/core/data/projects.json`.
+
 ## 2026-12-09 - Arabic first, project numbers, honest store label, GitHub links on cards
 
 ### Changed

@@ -68,6 +68,24 @@ import { RevealDirective } from '../core/reveal.directive';
             </div>
           }
 
+          @if (p.video) {
+            <section class="video" appReveal>
+              <h2 class="video__title">{{ i18n.t('work.videoTitle') }}</h2>
+              <div class="video__frame">
+                <video
+                  [src]="p.video"
+                  [poster]="p.poster ?? ''"
+                  width="1280"
+                  height="720"
+                  controls
+                  preload="metadata"
+                  playsinline
+                ></video>
+              </div>
+              <p class="video__note">{{ i18n.t('work.videoNote') }}</p>
+            </section>
+          }
+
           <figure class="detail__media" appReveal>
             <picture>
               <source type="image/avif" [srcset]="avifSrcset(p.image)" sizes="(min-width: 900px) 1000px, 92vw" />
@@ -182,6 +200,30 @@ import { RevealDirective } from '../core/reveal.directive';
         border-radius: var(--radius, 18px);
         overflow: hidden;
         border: 1px solid var(--line, rgb(255 255 255 / 8%));
+      }
+      .video {
+        margin-block-start: clamp(1.5rem, 4vw, 2.5rem);
+      }
+      .video__title {
+        margin: 0 0 0.65rem;
+        font-size: 1.05rem;
+      }
+      .video__frame {
+        border-radius: var(--radius-md, 16px);
+        overflow: hidden;
+        border: 1px solid var(--line, rgb(255 255 255 / 8%));
+        background: #000;
+      }
+      .video__frame video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+      }
+      .video__note {
+        margin-block-start: 0.55rem;
+        font-size: 0.875rem;
+        color: var(--muted);
       }
       .detail__media img {
         display: block;

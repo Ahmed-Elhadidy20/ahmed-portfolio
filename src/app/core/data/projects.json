@@ -67,7 +67,9 @@
         "altAr": "قائمة المرضى بالبحث والتصدير إلى Excel وPDF",
         "altEn": "The patient list with search and export to Excel and PDF"
       }
-    ]
+    ],
+    "video": "video/clinic-demo.mp4",
+    "poster": "video/clinic-demo.jpg"
   },
   {
     "id": "pos",
@@ -136,7 +138,9 @@
         "altAr": "شاشة المنتجات والأقسام: 11 منتج و5 أقسام",
         "altEn": "The products screen: 11 products and 5 categories"
       }
-    ]
+    ],
+    "video": "video/pos-demo.mp4",
+    "poster": "video/pos-demo.jpg"
   },
   {
     "id": "store",
