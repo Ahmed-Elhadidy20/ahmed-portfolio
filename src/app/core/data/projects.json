@@ -143,6 +143,75 @@
     "poster": "video/pos-demo.jpg"
   },
   {
+    "id": "installers",
+    "kickerAr": "نظام تشغيل · مباشر",
+    "kickerEn": "Operations system · Live",
+    "titleAr": "نظام إدارة شركات التركيبات",
+    "titleEn": "Installation company system",
+    "summaryAr": "نظام لشركات التركيبات (كاميرات مراقبة، تيار خفيف، سنترالات): عملاء، عروض أسعار ببنود وأسعار، تحويل العرض المقبول لمشروع، جدول تركيب بالفنيين، ضمان وتذاكر صيانة، وفواتير ومدفوعات وتقارير. البيانات دلوقتي بتتحفظ على المتصفح، والنسخة السحابية قيد التفعيل.",
+    "summaryEn": "A system for installation companies (CCTV, low-current, PBX): clients, itemised quotes, one-click conversion of an accepted quote into a project, an install schedule with technicians, warranty and maintenance tickets, invoices, payments and reports. Data is stored in the browser for now, and the cloud version is being switched on.",
+    "problemAr": "عروض الأسعار بتتبعت واتساب وإكسل، ومفيش طريقة تعرف أنهي عرض اتحول لمشروع، والتركيبات مواعيدها متفرقة، وتذاكر الضمان بتتنسى، ومين دفع ومين لسه عليه مش واضح.",
+    "problemEn": "Quotes go out over WhatsApp and Excel, there is no way to see which quote became a job, install dates live in different places, warranty tickets get forgotten, and who has paid is unclear.",
+    "resultAr": "عرض السعر بيتحول لمشروع بضغطة، والتركيبات والضمان والفواتير على نفس المشروع، والتقارير بتقولك الإيراد والمتأخرات ونسبة قبول العروض في أي شهر.",
+    "resultEn": "An accepted quote becomes a project in one click, with installs, warranty and invoices on the same project, and reports that show monthly revenue, receivables and the quote acceptance rate.",
+    "builtAr": [
+      "عملاء بالمصدر والملاحظات، وعروض أسعار ببنود (كاميرا، DVR، كابل، تركيب) مع طباعة PDF",
+      "تحويل العرض المقبول لمشروع، وجدول تركيب بتاريخ وفني وحالة وملاحظات موقع",
+      "ضمان بتاريخ التركيب والمدة، وتذاكر صيانة على كل مشروع",
+      "فواتير ومدفوعات بالمتبقي لكل مشروع، وتقارير شهرية للإيراد والمتأخرات"
+    ],
+    "builtEn": [
+      "Clients with source and notes, and quotes with line items (camera, DVR, cable, install) plus PDF printing",
+      "An accepted quote turns into a project, with an install schedule by date, technician, status and site notes",
+      "Warranty with install date and duration, and maintenance tickets per project",
+      "Invoices and payments with the balance on each project, and monthly reports for revenue and receivables"
+    ],
+    "stack": [
+      "Angular",
+      "TypeScript",
+      "RTL"
+    ],
+    "metrics": [
+      {
+        "value": "9",
+        "labelAr": "شاشة في النظام",
+        "labelEn": "screens in the system"
+      },
+      {
+        "value": "8",
+        "labelAr": "مجموعة بيانات في النظام",
+        "labelEn": "data collections in the system"
+      },
+      {
+        "value": "PDF",
+        "labelAr": "طباعة عرض السعر والفواتير",
+        "labelEn": "print quotes and invoices"
+      }
+    ],
+    "url": "https://installers-crm.pages.dev",
+    "image": "img/projects/installers.jpg",
+    "imageAltAr": "لوحة نظام إدارة شركات التركيبات",
+    "imageAltEn": "Installation company system dashboard",
+    "demo": {
+      "email": "demo@ehinstallers.app",
+      "password": "Demo2026!",
+      "noteAr": "حساب للعرض بقراءة فقط، البيانات بتترجع لصفر",
+      "noteEn": "A read-only demo account; the data resets to zero."
+    },
+    "shots": [
+      {
+        "src": "img/projects/shots/installers-1.jpg",
+        "altAr": "شاشة عروض الأسعار بالبنود والحالة والإجمالي",
+        "altEn": "The quotes screen with line items, status and total"
+      },
+      {
+        "src": "img/projects/shots/installers-2.jpg",
+        "altAr": "عرض سعر مطبوع جاهز يتبعت للعميل",
+        "altEn": "A printed quote ready to send to the client"
+      }
+    ]
+  },
+  {
     "id": "store",
     "repo": "https://github.com/Ahmed-Elhadidy20/future-lab-store",
     "kickerAr": "ديمو · قريبًا",
