@@ -1,3 +1,23 @@
+## 2026-12-12 - Two more systems on the work page: the gym and the pharmacy
+
+### Added
+
+- **Gym management system** (`/en/work/gym`, `/ar/work/gym`): members, subscription plans,
+  attendance check-in by member code, mobile number or QR scan, classes and trainers,
+  payments, expenses, a debt sheet, a small shop, WhatsApp reminders for expiring
+  subscriptions and daily/monthly reports. Live at https://eh-gym-system.pages.dev.
+- **Pharmacy management system** (`/en/work/pharmacy`, `/ar/work/pharmacy`): a barcode
+  cashier with cash, card, wallet, credit and split payments, items and stock with minimum
+  levels and expiry dates, invoices and returns, customers with a credit limit, shifts and
+  the cash drawer, purchases and suppliers, low-stock alerts, reports and an activity log.
+  Live at https://eh-pharmacy-system.pages.dev, code on
+  https://github.com/Ahmed-Elhadidy20/eh-pharmacy-system.
+- Both cards sit after the installation company system, with a 1600x1000 card image, an
+  800px variant, two screens from the running app, and AVIF/WebP/JPEG at every size.
+  Files: `src/app/core/data/projects.json`, `public/img/projects/gym*`,
+  `public/img/projects/pharmacy*`, `public/img/projects/shots/gym-*`,
+  `public/img/projects/shots/pharmacy-*`.
+
 ## 2026-12-12 - The mobile bottom bar loses its duplicate WhatsApp button
 
 ### Changed

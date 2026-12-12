@@ -212,6 +212,133 @@
     ]
   },
   {
+    "id": "gym",
+    "kickerAr": "نظام تشغيل · مباشر",
+    "kickerEn": "Operations system · Live",
+    "titleAr": "نظام إدارة الجيم",
+    "titleEn": "Gym management system",
+    "summaryAr": "نظام بيمسك الجيم من الاستقبال لحد التقرير: أعضاء واشتراكات وباقات، تسجيل حضور بالكود أو الموبايل أو مسح QR، حصص ومدربين، مدفوعات ومصروفات وكشف ديون، متجر صغير، تذكيرات واتساب للاشتراكات اللي قربت تخلص، وتقارير يومية وشهرية.",
+    "summaryEn": "A system that runs a gym from the front desk to the report: members, subscriptions and plans, attendance check-in by code, mobile number or QR scan, classes and trainers, payments, expenses and a debt sheet, a small shop, WhatsApp reminders for subscriptions about to expire, and daily and monthly reports.",
+    "problemAr": "الجيم بيتسجل في دفتر وإكسل: مين لسه مشترك، مين حضّر النهاردة، مين عليه فلوس، واشتراكات بتخلص من غير ما حد ياخد باله.",
+    "problemEn": "The gym lives in a notebook and a spreadsheet: who is still subscribed, who came in today, who owes money, and subscriptions lapse without anyone noticing.",
+    "resultAr": "الاستقبال بيسجل الحضور في ثانية، والاشتراكات اللي قربت تخلص بتظهر في لوحة التحكم مع تذكير واتساب جاهز، والإيراد وصافي الربح والمتأخرات في مكان واحد.",
+    "resultEn": "The front desk checks a member in in a second, subscriptions about to lapse show up on the dashboard with a ready WhatsApp reminder, and revenue, net profit and what is owed sit in one place.",
+    "builtAr": [
+      "أعضاء بملف كامل، وباقات اشتراك، وتجديد من نفس الشاشة",
+      "تسجيل حضور بالكود أو رقم الموبايل أو مسح QR، وتقرير يومي بالحضور",
+      "حصص ومدربين، ومدفوعات ومصروفات وكشف ديون",
+      "تذكيرات واتساب للاشتراكات اللي قربت تخلص، وقائمة أعضاء في خطر"
+    ],
+    "builtEn": [
+      "Members with a full profile, subscription plans, and renewal from the same screen",
+      "Attendance check-in by member code, mobile number or QR scan, with a daily attendance report",
+      "Classes and trainers, plus payments, expenses and a debt sheet",
+      "WhatsApp reminders for subscriptions about to expire, and an at-risk members list"
+    ],
+    "stack": [
+      "Angular",
+      "TypeScript",
+      "RTL"
+    ],
+    "metrics": [
+      {
+        "value": "15",
+        "labelAr": "شاشة في النظام",
+        "labelEn": "screens in the system"
+      },
+      {
+        "value": "5",
+        "labelAr": "باقات اشتراك جاهزة",
+        "labelEn": "subscription plans"
+      },
+      {
+        "value": "WhatsApp",
+        "labelAr": "تذكيرات جاهزة للاشتراكات",
+        "labelEn": "reminders for expiring subscriptions"
+      }
+    ],
+    "url": "https://eh-gym-system.pages.dev",
+    "image": "img/projects/gym.jpg",
+    "imageAltAr": "لوحة تحكم نظام إدارة الجيم",
+    "imageAltEn": "Gym management system dashboard",
+    "shots": [
+      {
+        "src": "img/projects/shots/gym-1.jpg",
+        "altAr": "قائمة الأعضاء بالباقة وتاريخ الانتهاء والحالة",
+        "altEn": "The member list with plan, expiry date and status"
+      },
+      {
+        "src": "img/projects/shots/gym-2.jpg",
+        "altAr": "شاشة الاشتراكات بالمتبقي وحالة كل اشتراك",
+        "altEn": "The subscriptions screen with what is paid and each subscription's status"
+      }
+    ]
+  },
+  {
+    "id": "pharmacy",
+    "repo": "https://github.com/Ahmed-Elhadidy20/eh-pharmacy-system",
+    "kickerAr": "نظام تشغيل · مباشر",
+    "kickerEn": "Operations system · Live",
+    "titleAr": "نظام إدارة الصيدلية",
+    "titleEn": "Pharmacy management system",
+    "summaryAr": "نظام صيدلية كامل: كاشير بالباركود، أصناف ومخزون بحد أدنى وتواريخ صلاحية، فواتير ومرتجعات، عملاء وآجل، ورديات ودرج، مشتريات وموردين، تنبيهات للنواقص والقرب من الانتهاء، وتقارير وسجل حركات.",
+    "summaryEn": "A complete pharmacy system: a barcode cashier, items and stock with minimum levels and expiry dates, invoices and returns, customers and credit, shifts and the cash drawer, purchases and suppliers, alerts for low and near-expiry stock, plus reports and an activity log.",
+    "problemAr": "الصيدلية بتشتغل بكاشير لوحده ومخزون في دفتر: الأصناف اللي قربت تخلص أو تنتهي صلاحيتها بتتكشف متأخر، وحساب الوردية والآجل بيتلخبط.",
+    "problemEn": "The pharmacy runs on a standalone till and stock in a notebook: items running low or nearing expiry are found too late, and shift counts and customer credit get muddled.",
+    "resultAr": "البيع بقى بباركود من شاشة واحدة، والنواقص والصلاحيات بتظهر في التنبيهات قبل ما تخلص، وكل وردية بتتقفل بحسابها، والآجل والفواتير على اسم العميل.",
+    "resultEn": "Selling is a barcode scan on one screen, low stock and near-expiry items show up in alerts before they run out, every shift closes with its own count, and credit and invoices sit against the customer.",
+    "builtAr": [
+      "كاشير بباركود، ودفع نقدي أو بطاقة أو محفظة أو آجل، ودفع مقسم على أكثر من طريقة",
+      "أصناف ومخزون بحد أدنى وتواريخ صلاحية، وتنبيهات للنواقص والقرب من الانتهاء",
+      "فواتير ومرتجعات، وعملاء بحساب آجل وحد ائتمان",
+      "ورديات ودرج، ومشتريات وموردين، وتقارير وسجل حركات لكل عملية"
+    ],
+    "builtEn": [
+      "A barcode cashier that takes cash, card, wallet or credit, and splits one sale across payment methods",
+      "Items and stock with minimum levels and expiry dates, and alerts for low and near-expiry stock",
+      "Invoices and returns, and customers with a credit balance and a credit limit",
+      "Shifts and the cash drawer, purchases and suppliers, plus reports and an activity log"
+    ],
+    "stack": [
+      "Angular",
+      "TypeScript",
+      "RTL"
+    ],
+    "metrics": [
+      {
+        "value": "12",
+        "labelAr": "شاشة في النظام",
+        "labelEn": "screens in the system"
+      },
+      {
+        "value": "28",
+        "labelAr": "صنف في بيانات العرض",
+        "labelEn": "items in the demo data"
+      },
+      {
+        "value": "1,439",
+        "labelAr": "وحدة في المخزون",
+        "labelEn": "units in stock"
+      }
+    ],
+    "url": "https://eh-pharmacy-system.pages.dev",
+    "image": "img/projects/pharmacy.jpg",
+    "imageAltAr": "لوحة تحكم نظام إدارة الصيدلية",
+    "imageAltEn": "Pharmacy management system dashboard",
+    "shots": [
+      {
+        "src": "img/projects/shots/pharmacy-1.jpg",
+        "altAr": "شاشة الكاشير بالباركود وسلة البيع وطرق الدفع",
+        "altEn": "The cashier screen with barcode search, the cart and the payment methods"
+      },
+      {
+        "src": "img/projects/shots/pharmacy-2.jpg",
+        "altAr": "شاشة الأصناف والمخزون بأسعار البيع والشراء والصلاحية",
+        "altEn": "The items and stock screen with selling and buying prices and expiry"
+      }
+    ]
+  },
+  {
     "id": "store",
     "repo": "https://github.com/Ahmed-Elhadidy20/future-lab-store",
     "kickerAr": "ديمو · قريبًا",
