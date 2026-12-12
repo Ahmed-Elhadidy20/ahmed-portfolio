@@ -314,7 +314,7 @@ html[dir='rtl'] .sheet {
     bottom: 0;
     z-index: 45;
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 1fr;
     gap: 8px;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
     background: color-mix(in srgb, var(--bg) 86%, transparent);

@@ -1,3 +1,13 @@
+## 2026-12-12 - The mobile bottom bar loses its duplicate WhatsApp button
+
+### Changed
+
+- The fixed bottom bar on phones no longer has a WhatsApp button. It repeated the hero's
+  "Message me on WhatsApp" call to action, which sits right above it. The bar keeps only
+  the "Work" link, now full width. Every other WhatsApp button stays as it was: the header
+  one on desktop, the hero button, and the contact section.
+  Files: `src/app/ui/header.html`, `src/app/ui/header.scss`.
+
 ## 2026-12-09 - Copy button: half-second clipboard budget, fallback, failure text, next to the value
 
 ### Changed
