@@ -190,6 +190,7 @@
       }
     ],
     "url": "https://installers-crm.pages.dev",
+    "repo": "https://github.com/Ahmed-Elhadidy20/installers-crm",
     "image": "img/projects/installers.jpg",
     "imageAltAr": "لوحة نظام إدارة شركات التركيبات",
     "imageAltEn": "Installation company system dashboard",

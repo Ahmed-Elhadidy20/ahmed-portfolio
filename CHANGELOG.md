@@ -1,3 +1,11 @@
+## 2026-12-13 - Code link for the installation company system
+
+### Added
+
+- **Installation company system**: "Code on GitHub" on the card and the project page, pointing to
+  https://github.com/Ahmed-Elhadidy20/installers-crm, which is public.
+  Files: `src/app/core/data/projects.json`.
+
 ## 2026-12-12 - Two more systems on the work page: the gym and the pharmacy
 
 ### Added
