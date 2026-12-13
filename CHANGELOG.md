@@ -1,3 +1,11 @@
+## 2026-12-13 - Code link for the gym system
+
+### Added
+
+- **Gym management system**: "Code on GitHub" on the card and the project page, pointing to
+  https://github.com/Ahmed-Elhadidy20/eh-gym-system, which is now public.
+  Files: `src/app/core/data/projects.json`.
+
 ## 2026-12-13 - Code link for the installation company system
 
 ### Added
