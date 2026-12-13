@@ -148,8 +148,8 @@
     "kickerEn": "Operations system · Live",
     "titleAr": "نظام إدارة شركات التركيبات",
     "titleEn": "Installation company system",
-    "summaryAr": "نظام لشركات التركيبات (كاميرات مراقبة، تيار خفيف، سنترالات): عملاء، عروض أسعار ببنود وأسعار، تحويل العرض المقبول لمشروع، جدول تركيب بالفنيين، ضمان وتذاكر صيانة، وفواتير ومدفوعات وتقارير. البيانات دلوقتي بتتحفظ على المتصفح، والنسخة السحابية قيد التفعيل.",
-    "summaryEn": "A system for installation companies (CCTV, low-current, PBX): clients, itemised quotes, one-click conversion of an accepted quote into a project, an install schedule with technicians, warranty and maintenance tickets, invoices, payments and reports. Data is stored in the browser for now, and the cloud version is being switched on.",
+    "summaryAr": "نظام لشركات التركيبات (كاميرات مراقبة، تيار خفيف، سنترالات): عملاء، عروض أسعار ببنود وأسعار، تحويل العرض المقبول لمشروع، جدول تركيب بالفنيين، ضمان وتذاكر صيانة، وفواتير ومدفوعات وتقارير.",
+    "summaryEn": "A system for installation companies (CCTV, low-current, PBX): clients, itemised quotes, one-click conversion of an accepted quote into a project, an install schedule with technicians, warranty and maintenance tickets, invoices, payments and reports.",
     "problemAr": "عروض الأسعار بتتبعت واتساب وإكسل، ومفيش طريقة تعرف أنهي عرض اتحول لمشروع، والتركيبات مواعيدها متفرقة، وتذاكر الضمان بتتنسى، ومين دفع ومين لسه عليه مش واضح.",
     "problemEn": "Quotes go out over WhatsApp and Excel, there is no way to see which quote became a job, install dates live in different places, warranty tickets get forgotten, and who has paid is unclear.",
     "resultAr": "عرض السعر بيتحول لمشروع بضغطة، والتركيبات والضمان والفواتير على نفس المشروع، والتقارير بتقولك الإيراد والمتأخرات ونسبة قبول العروض في أي شهر.",
@@ -169,6 +169,7 @@
     "stack": [
       "Angular",
       "TypeScript",
+      "Firebase",
       "RTL"
     ],
     "metrics": [
@@ -179,8 +180,8 @@
       },
       {
         "value": "8",
-        "labelAr": "مجموعة بيانات في النظام",
-        "labelEn": "data collections in the system"
+        "labelAr": "مجموعة بيانات في Firestore",
+        "labelEn": "Firestore collections"
       },
       {
         "value": "PDF",
