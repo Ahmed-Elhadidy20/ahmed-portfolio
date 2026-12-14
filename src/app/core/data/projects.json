@@ -6,23 +6,27 @@
     "kickerEn": "Full system · Live",
     "titleAr": "نظام إدارة عيادة",
     "titleEn": "Clinic management system",
-    "summaryAr": "نظام كامل للعيادة: مواعيد بفترات زمنية، ملفات مرضى وروشتات، جداول أطباء، فواتير ومدفوعات، تقارير، وصلاحيات مستخدمين — مع تصدير Excel وPDF وCSV.",
-    "summaryEn": "A complete clinic system: slot-based appointments, patient records and prescriptions, doctor schedules, invoices and payments, reports and user roles, with Excel, PDF and CSV export.",
+    "summaryAr": "نظام عيادة كامل بالعربي: مواعيد بفترات، ملف مريض واحد لكل الزيارات، روشتات تطبعها، فواتير وتحصيل جزئي، تقارير وصلاحيات لكل موظف — من الموبايل، مع صفحة هبوط مستقلة وفيديو شرح.",
+    "summaryEn": "A full Arabic clinic system: slot appointments, one patient file across visits, printable prescriptions, invoices with partial payments, reports and per-user roles — on mobile, with its own landing page and explainer video.",
     "problemAr": "الاستقبال بيتعامل مع المواعيد وملفات المرضى وأرقام اليوم في أكثر من مكان، والملفات بتتوه.",
     "problemEn": "The front desk juggles appointments, patient records and the day numbers in more than one place, and records go missing.",
     "resultAr": "مواعيد النهارده وملفات المرضى وملخص الأسبوع في شاشة واحدة، والاستقبال بيستخدمها من غير تدريب.",
     "resultEn": "Today's appointments, the patient records and the week summary in one screen the front desk uses without training.",
     "builtAr": [
-      "مواعيد وحجز بفترات، وملفات مرضى وروشتات",
-      "جداول أطباء وخدمات وأسعار",
-      "فواتير ومدفوعات وتقارير إيراد",
-      "مستخدمون بأدوار وصلاحيات، وتصدير Excel وPDF وCSV"
+      "مواعيد بفترات وحالة لكل ميعاد (محجوز، وصل، تم الكشف، ملغي، لم يحضر)",
+      "ملف مريض واحد يجمع الزيارات والروشتات والفواتير والحساسية",
+      "روشتة تطبعها بترويسة العيادة وشعارها",
+      "فواتير وتحصيل كامل أو جزئي ورصيد متبقي لكل مريض",
+      "صلاحيات لكل موظف، والقواعد على السيرفر تمنع أي تعديل بره الصلاحية",
+      "صفحة هبوط عربية مستقلة (RTL، موبايل أول) + فيديو شرح ٣٩ ثانية"
     ],
     "builtEn": [
-      "Appointments with slots, patient records and prescriptions",
-      "Doctor schedules, services and prices",
-      "Invoices, payments and revenue reports",
-      "Users with roles and permissions, plus Excel, PDF and CSV export"
+      "Slot-based appointments with a status per visit",
+      "One patient file holding visits, prescriptions, invoices and allergies",
+      "Prescriptions printed with the clinic letterhead",
+      "Invoices with full or partial payments and a remaining balance per patient",
+      "Per-user permissions enforced by server-side security rules",
+      "A standalone Arabic RTL landing page plus a 39-second explainer video"
     ],
     "stack": [
       "Angular",
@@ -46,7 +50,7 @@
         "labelEn": "built-in user roles"
       }
     ],
-    "url": "https://eh-clinic-system.pages.dev",
+    "url": "https://eh-clinic-system.pages.dev/#/welcome",
     "image": "img/projects/clinic-system.jpg",
     "imageAltAr": "شاشة نظام إدارة العيادة",
     "imageAltEn": "Clinic management system screen",
@@ -78,23 +82,27 @@
     "kickerEn": "Full system · Live",
     "titleAr": "نظام كاشير (POS)",
     "titleEn": "POS system",
-    "summaryAr": "نظام كاشير كامل: بيع بالباركود، خصومات، دفع وطباعة فاتورة، مخزون ومشتريات وموردين، ورديات وخزينة، وتقارير — مع صلاحيات لكل مستخدم.",
-    "summaryEn": "A complete POS: barcode selling, discounts, payment and printed receipts, stock, purchases and suppliers, shifts and the cash drawer, reports and per-user permissions.",
+    "summaryAr": "نظام كاشير كامل بالعربي: بيع بالباركود، مخزون وموردون، آجل للعملاء، ورديات وخزينة، وتقارير — مع حد خصم باعتماد مدير، نسخ احتياطي على جهاز العميل، وصفحة هبوط مستقلة.",
+    "summaryEn": "A full Arabic POS: barcode sales, stock and suppliers, customer credit, shifts and cash drawer, and reports — with a manager-approved discount limit, on-device backups and its own landing page.",
     "problemAr": "المحل بيبيع ويسجل في دفتر أو شيت، فالمخزون وأرقام اليوم مش دقيقة وآخر اليوم بيضيع في الجمع.",
     "problemEn": "The shop sells and writes it down in a notebook or a sheet, so stock and the daily numbers are never accurate.",
     "resultAr": "كل بيع بيتسجل في وقته، والمخزون وأرقام اليوم بتتحدث لوحدها.",
     "resultEn": "Every sale is recorded as it happens, and stock and the day numbers update themselves.",
     "builtAr": [
-      "كاشير بباركود وخصومات وطباعة فاتورة",
-      "مخزون ومشتريات وموردين وتنبيهات نقص",
-      "عملاء وآجل وورديات وخزينة",
-      "تقارير ومستخدمون بصلاحيات"
+      "كاشير سريع بالباركود مع خصم سطر وخصم عام",
+      "حد خصم باعتماد مدير: الخادم يرفض أي فاتورة فوق الحد من غير اعتماد",
+      "مخزون ومشتريات وموردون وتنبيه حد الطلب",
+      "آجل للعملاء ومرتجعات مربوطة بفاتورتها",
+      "ورديات وخزينة وتقرير إغلاق يومي",
+      "نسخ احتياطي على جهاز العميل (تنزيلات أو فولدر/هارد) + صفحة هبوط عربية"
     ],
     "builtEn": [
-      "Cashier with barcode, discounts and printed receipts",
+      "Fast barcode checkout with line and order discounts",
+      "Manager-approved discount limit enforced by the server, not just the screen",
       "Stock, purchases, suppliers and low-stock alerts",
-      "Customers, credit, shifts and the cash drawer",
-      "Reports and users with permissions"
+      "Customer credit and returns tied to the original invoice",
+      "Shifts, cash drawer and a daily close report",
+      "On-device backups (Downloads or a chosen folder) plus an Arabic landing page"
     ],
     "stack": [
       "Angular",
@@ -117,7 +125,7 @@
         "labelEn": "permission keys in the roles system"
       }
     ],
-    "url": "https://eh-pos-system.pages.dev",
+    "url": "https://eh-pos-system.pages.dev/#/welcome",
     "image": "img/projects/pos-system.jpg",
     "imageAltAr": "شاشة نظام الكاشير",
     "imageAltEn": "POS system screen",
