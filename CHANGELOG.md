@@ -1,3 +1,18 @@
+## 2026-12-15 - Explainer video on the installation company page
+
+### Added
+
+- **Installation company system**: the 45-second Arabic explainer video, cut from the app's real
+  screens, on the project page with a poster frame.
+  Files: `src/app/core/data/projects.json`, `public/video/installers-demo.mp4`,
+  `public/video/installers-demo.jpg`.
+
+### Changed
+
+- The note under every project video now reads "A short video from the app's real screens." It used
+  to describe each clip as an unedited one-minute recording, which is no longer true for this one.
+  Files: `src/app/core/i18n.ts`.
+
 ## 2026-12-13 - Code link for the gym system
 
 ### Added

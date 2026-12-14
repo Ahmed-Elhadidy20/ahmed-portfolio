@@ -219,7 +219,9 @@
         "altAr": "عرض سعر مطبوع جاهز يتبعت للعميل",
         "altEn": "A printed quote ready to send to the client"
       }
-    ]
+    ],
+    "video": "video/installers-demo.mp4",
+    "poster": "video/installers-demo.jpg"
   },
   {
     "id": "gym",
