@@ -49,6 +49,8 @@ export interface Project {
   shots?: { src: string; altAr: string; altEn: string }[];
   /** A working read-only account, when the app opens on a sign-in screen. */
   demo?: { email: string; password: string; noteAr?: string; noteEn?: string };
+  /** A link that fills the demo account and signs in without the visitor typing anything. */
+  demoUrl?: string;
   url: string;
   repo?: string;
   video?: string;
