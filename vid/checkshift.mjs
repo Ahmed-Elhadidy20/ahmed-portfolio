@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const ctx = await b.newContext({ viewport: {width:1440,height:900}, locale:'ar-EG' });
+const p = await ctx.newPage();
+await p.goto('https://eh-pos-system.pages.dev', { waitUntil: 'load' });
+await p.waitForTimeout(2000);
+await p.fill('#f-email','walkthrough'); await p.fill('#f-password','Demo2026!');
+await p.click('button:has-text("دخول")'); await p.waitForTimeout(4500);
+await p.goto('https://eh-pos-system.pages.dev/#/cashier'); await p.waitForTimeout(3500);
+const hasOpen = !!(await p.$('button:has-text("فتح الوردية")'));
+console.log('needs open shift:', hasOpen);
+await p.goto('https://eh-pos-system.pages.dev/#/shifts'); await p.waitForTimeout(3000);
+console.log((await p.$eval('main', e=>e.innerText)).replace(/\n+/g,' | ').slice(0,400));
+await ctx.close(); await b.close();

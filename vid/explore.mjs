@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const ctx = await b.newContext({ viewport: {width:1440,height:900}, locale:'ar-EG' });
+const p = await ctx.newPage();
+await p.goto('https://eh-pos-system.pages.dev', { waitUntil: 'load' });
+await p.waitForTimeout(3000);
+await p.screenshot({ path: '/tmp/rec/login.png' });
+const inputs = await p.$$eval('input', els => els.map(e => ({type:e.type, name:e.name, id:e.id, ph:e.placeholder, aria:e.getAttribute('aria-label')})));
+console.log('INPUTS', JSON.stringify(inputs));
+const btns = await p.$$eval('button', els => els.map(e => e.innerText.trim()).filter(Boolean).slice(0,10));
+console.log('BUTTONS', JSON.stringify(btns));
+console.log('URL', p.url());
+await ctx.close(); await b.close();

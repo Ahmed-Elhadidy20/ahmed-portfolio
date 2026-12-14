@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const ctx = await b.newContext({ viewport: {width:1440,height:900}, locale:'ar-EG' });
+const p = await ctx.newPage();
+await p.goto('https://eh-pos-system.pages.dev', { waitUntil: 'load' });
+await p.waitForTimeout(2000);
+await p.fill('#f-email','walkthrough'); await p.fill('#f-password','Demo2026!');
+await p.click('button:has-text("دخول")'); await p.waitForTimeout(4500);
+await p.goto('https://eh-pos-system.pages.dev/#/shifts'); await p.waitForTimeout(3000);
+await p.screenshot({path:'/tmp/rec/shifts-before.png'});
+await p.click('button:has-text("إغلاق الوردية")'); await p.waitForTimeout(2000);
+console.log('modal labels', JSON.stringify(await p.$$eval('app-modal label, app-modal .field label', els=>els.map(e=>e.innerText.trim()))));
+console.log('modal btns', JSON.stringify(await p.$$eval('app-modal button', els=>els.map(e=>e.innerText.trim()))));
+console.log('modal text', (await p.$eval('app-modal', e=>e.innerText)).replace(/\n+/g,' | ').slice(0,600));
+await p.screenshot({path:'/tmp/rec/shift-close-modal.png'});
+await ctx.close(); await b.close();

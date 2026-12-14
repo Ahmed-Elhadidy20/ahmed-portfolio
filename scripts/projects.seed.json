@@ -36,8 +36,8 @@
     "kickerEn": "Retail tool · live demo",
     "titleAr": "نظام كاشير (POS)",
     "titleEn": "Point of sale",
-    "summaryAr": "شاشة كاشير لمحل صغير: ابحث عن المنتج، ضيفه للسلة، وأقفل الفاتورة بإجمالي متحدّث لحظيًا.",
-    "summaryEn": "A cashier screen for a small shop: find a product, add it to the cart, and close the sale with a live total.",
+    "summaryAr": "نظام كاشير كامل بالعربي: بيع بالباركود، مخزون وموردون، آجل للعملاء، ورديات وخزينة، وتقارير — مع حد خصم باعتماد مدير، نسخ احتياطي على جهاز العميل، وصفحة هبوط مستقلة.",
+    "summaryEn": "A full Arabic POS: barcode sales, stock and suppliers, customer credit, shifts and cash drawer, and reports — with a manager-approved discount limit, on-device backups and its own landing page.",
     "builtAr": [
       "شبكة منتجات بالبحث والأقسام",
       "سلة بتحكم في الكميات وإجمالي لحظي",
@@ -54,7 +54,7 @@
       "Angular",
       "TypeScript"
     ],
-    "url": "https://eh-pos-system.pages.dev",
+    "url": "https://eh-pos-system.pages.dev/#/welcome",
     "image": "img/projects/pos.jpg",
     "imageAltAr": "لقطة من شاشة الكاشير: شبكة منتجات وسلة على الجانب",
     "imageAltEn": "Screenshot of the point-of-sale screen with a product grid and a cart panel"
@@ -65,8 +65,8 @@
     "kickerEn": "Operations app · live demo",
     "titleAr": "نظام إدارة عيادة",
     "titleEn": "Clinic management",
-    "summaryAr": "مواعيد المرضى وأرقام اليوم في شاشة واحدة يقدر موظف الاستقبال يستخدمها من غير تدريب.",
-    "summaryEn": "Appointments, patients and the day's numbers in one screen a receptionist can use without training.",
+    "summaryAr": "نظام عيادة كامل بالعربي: مواعيد بفترات، ملف مريض واحد لكل الزيارات، روشتات تطبعها، فواتير وتحصيل جزئي، تقارير وصلاحيات لكل موظف — من الموبايل، مع صفحة هبوط مستقلة وفيديو شرح.",
+    "summaryEn": "A full Arabic clinic system: slot appointments, one patient file across visits, printable prescriptions, invoices with partial payments, reports and per-user roles — on mobile, with its own landing page and explainer video.",
     "builtAr": [
       "مواعيد اليوم وحالتها في نظرة واحدة",
       "سجلات المرضى وقائمة المواعيد",
@@ -84,7 +84,7 @@
       "TypeScript",
       "RTL"
     ],
-    "url": "https://eh-clinic-system.pages.dev",
+    "url": "https://eh-clinic-system.pages.dev/#/welcome",
     "image": "img/projects/clinic.jpg",
     "imageAltAr": "لقطة من نظام العيادة: مواعيد اليوم ورسم بياني وجدول",
     "imageAltEn": "Screenshot of the clinic system with today's appointments, a chart and a table"

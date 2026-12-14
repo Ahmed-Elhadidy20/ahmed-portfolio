@@ -1,0 +1,23 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const ctx = await b.newContext({ viewport: {width:1440,height:900}, locale:'ar-EG' });
+const p = await ctx.newPage();
+await p.goto('https://eh-pos-system.pages.dev', { waitUntil: 'load' });
+await p.waitForTimeout(2000);
+await p.fill('#f-email','walkthrough'); await p.fill('#f-password','Demo2026!');
+await p.click('button:has-text("دخول")'); await p.waitForTimeout(4500);
+await p.goto('https://eh-pos-system.pages.dev/#/shifts'); await p.waitForTimeout(3000);
+const closeBtn = await p.$('button:has-text("إغلاق الوردية")');
+if (!closeBtn) { console.log('no open shift'); await ctx.close(); await b.close(); process.exit(0); }
+await closeBtn.click(); await p.waitForTimeout(1500);
+const txt = await p.$eval('app-modal', e=>e.innerText);
+const m = txt.match(/المتوقع في الدرج:\s*([٠-٩٫.,]+)/);
+const ar2en = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.');
+const expected = m ? ar2en(m[1]).replace(/,/g,'') : '0';
+console.log('expected', expected);
+const inp = await p.$('app-modal input[type=number]');
+await inp.fill(expected);
+await p.click('app-modal button:has-text("إغلاق الوردية")');
+await p.waitForTimeout(3500);
+console.log('closed?', (await p.$eval('body', e=>e.innerText)).includes('مغلقة'));
+await ctx.close(); await b.close();
