@@ -57,8 +57,8 @@
     "demo": {
       "email": "demo@ehclinic.app",
       "password": "Demo2026!",
-      "noteAr": "حساب قراءة فقط — أي تعديل مرفوض من السيرفر",
-      "noteEn": "Read-only demo; any edit is rejected by the server"
+      "noteAr": "حساب للعرض، البيانات بتترجع لصفر",
+      "noteEn": "A demo account; the data resets to zero."
     },
     "shots": [
       {
@@ -73,8 +73,7 @@
       }
     ],
     "video": "video/clinic-demo.mp4",
-    "poster": "video/clinic-demo.jpg",
-    "demoUrl": "https://eh-clinic-system.pages.dev/?demo=1"
+    "poster": "video/clinic-demo.jpg"
   },
   {
     "id": "pos",
@@ -133,8 +132,8 @@
     "demo": {
       "email": "demo@ehpos.app",
       "password": "Demo2026!",
-      "noteAr": "حساب قراءة فقط — أي تعديل مرفوض من السيرفر",
-      "noteEn": "Read-only demo; any edit is rejected by the server"
+      "noteAr": "حساب للعرض، البيانات بتترجع لصفر",
+      "noteEn": "A demo account; the data resets to zero."
     },
     "shots": [
       {
@@ -149,8 +148,7 @@
       }
     ],
     "video": "video/pos-demo.mp4",
-    "poster": "video/pos-demo.jpg",
-    "demoUrl": "https://eh-pos-system.pages.dev/?demo=1"
+    "poster": "video/pos-demo.jpg"
   },
   {
     "id": "installers",
@@ -291,14 +289,7 @@
         "altAr": "شاشة الاشتراكات بالمتبقي وحالة كل اشتراك",
         "altEn": "The subscriptions screen with what is paid and each subscription's status"
       }
-    ],
-    "demo": {
-      "email": "gymdemo",
-      "password": "Demo2026!",
-      "noteAr": "جيم ديمو منفصل ببيانات وهمية — مش بيانات عميل حقيقي",
-      "noteEn": "A separate demo gym with made-up data, not a real client"
-    },
-    "demoUrl": "https://eh-gym-system.pages.dev/login?demo=1"
+    ]
   },
   {
     "id": "pharmacy",
@@ -355,8 +346,8 @@
     "demo": {
       "email": "demo",
       "password": "123456",
-      "noteAr": "اسم مستخدم وكلمة مرور — الحساب قراءة فقط",
-      "noteEn": "Username and password — read-only account"
+      "noteAr": "حساب عرض للقراءة فقط، من غير أي تعديل",
+      "noteEn": "A read-only demo account; nothing can be edited."
     },
     "image": "img/projects/pharmacy.jpg",
     "imageAltAr": "لوحة تحكم نظام إدارة الصيدلية",
@@ -372,22 +363,21 @@
         "altAr": "شاشة الأصناف والمخزون بأسعار البيع والشراء والصلاحية",
         "altEn": "The items and stock screen with selling and buying prices and expiry"
       }
-    ],
-    "demoUrl": "https://eh-pharmacy-system.pages.dev/login?demo=1"
+    ]
   },
   {
     "id": "store",
     "repo": "https://github.com/Ahmed-Elhadidy20/future-lab-store",
-    "kickerAr": "متجر · مباشر",
-    "kickerEn": "Store · live",
+    "kickerAr": "ديمو · قريبًا",
+    "kickerEn": "Demo · coming soon",
     "titleAr": "متجر فيوتشر لاب",
     "titleEn": "Future Lab store",
     "summaryAr": "متجري الإلكتروني: كتالوج وأقسام، سلة جانبية، وطلب بيوصل على واتساب برسالة جاهزة.",
     "summaryEn": "My own online store: catalogue with categories, a side cart, and an order that lands on WhatsApp as a prepared message.",
     "problemAr": "محل الإلكترونيات بتاعي في بلقاس كان محتاج واجهة أونلاين يشوف فيها العميل المنتجات ويبعت طلبه.",
     "problemEn": "My own electronics shop in Belqas needed a storefront online where a customer can see products and send an order.",
-    "resultAr": "واجهة المتجر والسلة شغالين، والكتالوج فيه 24 منتج كنماذج. مش بيستقبل طلبات حقيقية لحد ما البضاعة الحقيقية تتحمّل.",
-    "resultEn": "The storefront and cart work, and the catalogue shows 24 sample products. It does not take real orders until the real stock is loaded.",
+    "resultAr": "واجهة المتجر والسلة شغالين. لسه بضيف بيانات المنتجات قبل ما يستقبل طلبات فعلية.",
+    "resultEn": "The storefront and cart are live. I am still loading the product data before it takes real orders.",
     "builtAr": [
       "كتالوج منتجات بأقسام وكروت أسعار",
       "سلة جانبية بالكميات والإجمالي",
@@ -438,16 +428,16 @@
   {
     "id": "egw",
     "repo": "https://github.com/Ahmed-Elhadidy20/EGW",
-    "kickerAr": "قالب · مباشر",
-    "kickerEn": "Template · live",
+    "kickerAr": "موقعي · مباشر",
+    "kickerEn": "My own site · live",
     "titleAr": "موقع EH للخدمات الرقمية",
     "titleEn": "EH agency site",
-    "summaryAr": "قالب موقع إنجليزي لوكالة خدمات رقمية: هيرو بيشرح الفكرة، ستة أقسام خدمات، وطريق تواصل من أي صفحة. القالب اللي ببني عليه مواقع العملاء، مش شغل عميل.",
-    "summaryEn": "An English agency-site template: a hero that carries the pitch, six service sections, and a contact route from any page. The template I build client sites on, not a client project.",
+    "summaryAr": "موقعي الإنجليزي لوكالة خدمات رقمية: هيرو بيشرح الفكرة، ستة أقسام خدمات، وطريق تواصل من أي صفحة.",
+    "summaryEn": "My own English marketing site for a digital services agency: a hero that carries the pitch, six service sections, and a contact route from any page.",
     "problemAr": "كنت محتاج موقع إنجليزي للخدمات الرقمية اللي بقدمها، منفصل عن المتجر العربي.",
     "problemEn": "I needed an English site for the digital services I offer, separate from the Arabic store.",
-    "resultAr": "منشور على عنوانه الخاص ومتاح للعامة كقالب.",
-    "resultEn": "Live at its own address and public as a template.",
+    "resultAr": "منشور على عنوانه الخاص ومتاح للعامة.",
+    "resultEn": "Live at its own address and public.",
     "builtAr": [
       "مبني بـ Angular 17 على مكوّنات",
       "تخطيط إنجليزي LTR لوكالة خدمات رقمية",
