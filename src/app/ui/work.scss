@@ -182,30 +182,3 @@
     order: 2;
   }
 }
-
-/* زر الديمو: بيدخل التطبيق بحساب تجريبي بضغطة، فبياخد وزن أكبر من لينكات النص */
-.case__demo {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
-  border-radius: 12px;
-  border: 1px solid color-mix(in oklab, var(--accent) 55%, transparent);
-  background: color-mix(in oklab, var(--accent) 14%, transparent);
-  color: var(--accent-text);
-  font-size: 0.88rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition:
-    background 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-}
-
-.case__demo:hover {
-  background: color-mix(in oklab, var(--accent) 22%, transparent);
-  border-color: var(--accent);
-}
-
-:host-context([dir='rtl']) .case__demo svg {
-  transform: scaleX(-1);
-}
