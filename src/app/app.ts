@@ -4,6 +4,7 @@ import { filter } from 'rxjs/operators';
 import { HeaderComponent } from './ui/header';
 import { FooterComponent } from './ui/footer';
 import { I18nService } from './core/i18n.service';
+import { MetaService } from './core/meta.service';
 import type { Lang } from './core/i18n';
 
 const SITE = 'https://ahmed-portfolio-oty.pages.dev';
@@ -27,6 +28,7 @@ const SITE = 'https://ahmed-portfolio-oty.pages.dev';
 export class App {
   protected readonly i18n = inject(I18nService);
   private readonly router = inject(Router);
+  private readonly meta = inject(MetaService);
 
   constructor() {
     this.sync();
@@ -38,7 +40,17 @@ export class App {
   private sync(): void {
     const lang = this.routeLang();
     this.i18n.applyRouteLang(lang);
-    this.setCanonical(lang ?? this.i18n.lang());
+    const resolved = lang ?? this.i18n.lang();
+    this.setCanonical(resolved);
+    // The prerendered files carry these tags already; this keeps a client-side
+    // navigation from leaving the previous page's title and preview behind.
+    this.meta.apply(resolved, this.pathWithoutLang());
+  }
+
+  /** The URL with the language prefix removed, e.g. `''` or `/work/gym`. */
+  private pathWithoutLang(): string {
+    const path = this.router.url.replace(/^\/(ar|en)(?=[/?#]|$)/, '').split('?')[0].split('#')[0];
+    return path === '/' ? '' : path;
   }
 
   /** The `data.lang` of the deepest matched route, if it declares one. */
