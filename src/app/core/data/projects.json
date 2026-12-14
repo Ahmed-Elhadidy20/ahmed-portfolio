@@ -239,13 +239,17 @@
       "أعضاء بملف كامل، وباقات اشتراك، وتجديد من نفس الشاشة",
       "تسجيل حضور بالكود أو رقم الموبايل أو مسح QR، وتقرير يومي بالحضور",
       "حصص ومدربين، ومدفوعات ومصروفات وكشف ديون",
-      "تذكيرات واتساب للاشتراكات اللي قربت تخلص، وقائمة أعضاء في خطر"
+      "تذكيرات واتساب للاشتراكات اللي قربت تخلص، وقائمة أعضاء في خطر",
+      "كل جيم ببياناته لوحده: مدير واستقبال وكاشير، ومحدش بيشوف بيانات جيم تاني",
+      "نسخة احتياطية على الجهاز وفي Google Drive، وبترجع تلقائي على أي جهاز"
     ],
     "builtEn": [
       "Members with a full profile, subscription plans, and renewal from the same screen",
       "Attendance check-in by member code, mobile number or QR scan, with a daily attendance report",
       "Classes and trainers, plus payments, expenses and a debt sheet",
-      "WhatsApp reminders for subscriptions about to expire, and an at-risk members list"
+      "WhatsApp reminders for subscriptions about to expire, and an at-risk members list",
+      "Every gym isolated with its own data and roles (manager, reception, cashier); no gym can see another",
+      "Backup on the device and in Google Drive, restored automatically on any device"
     ],
     "stack": [
       "Angular",
